@@ -1,735 +1,557 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CMMS · World Class Maintenance — กฟน. เขตสมุทรปราการ</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บันทึกรายรับ-รายจ่ายประจำวัน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --income: #10b981;
+            --expense: #ef4444;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
 
-:root {
-  --bg: #0F1115;
-  --surface: #1A1D24;
-  --surface-alt: #21252E;
-  --border: #2A2E38;
-  --text: #F2F1ED;
-  --muted: #9098A8;
-  --amber: #F2B705;
-  --teal: #35D0BA;
-  --danger: #FF6B4A;
-  --indigo: #7C8CF8;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: var(--bg); }
-body {
-  color: var(--text);
-  font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
-}
-.mono { font-family: 'IBM Plex Mono', monospace; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
 
-.app-shell {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  max-width: 1180px;
-  margin: 20px auto;
-}
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
 
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 20px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand-mark {
-  width: 34px; height: 34px; border-radius: 8px;
-  background: linear-gradient(135deg, var(--amber), #d99a04);
-  display: flex; align-items: center; justify-content: center;
-  color: #16171B; flex-shrink: 0;
-}
-.brand-title { font-weight: 600; font-size: 14px; letter-spacing: 0.01em; }
-.brand-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
-.topbar-right .pill {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px; color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 5px 10px; border-radius: 20px;
-}
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
 
-.hazard-strip {
-  height: 3px;
-  background: repeating-linear-gradient(-45deg, var(--amber) 0 10px, #16171B 10px 20px);
-  opacity: 0.55;
-}
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
 
-.layout { display: flex; min-height: 560px; }
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
 
-.rail {
-  width: 176px;
-  flex-shrink: 0;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  padding: 16px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.rail-btn {
-  display: flex; align-items: center; gap: 10px;
-  padding: 9px 12px; border-radius: 8px;
-  background: transparent; border: none; color: var(--muted);
-  font-family: inherit; font-size: 13.5px; cursor: pointer;
-  text-align: left; width: 100%;
-}
-.rail-btn:hover { background: var(--surface-alt); color: var(--text); }
-.rail-btn.active { background: var(--surface-alt); color: var(--amber); font-weight: 600; }
-.rail-btn svg { flex-shrink: 0; }
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
 
-.content { flex: 1; padding: 24px 28px 40px; overflow-y: auto; }
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
 
-.view-head h1 { font-size: 19px; font-weight: 600; margin: 0 0 4px; }
-.view-head p { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+        .summary-card h3 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
 
-.loading-state { color: var(--muted); font-size: 13px; padding: 40px 0; }
+        .summary-card .amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
 
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.kpi-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px;
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-.kpi-icon {
-  width: 28px; height: 28px; border-radius: 7px;
-  background: var(--surface-alt);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--amber); flex-shrink: 0;
-}
-.tone-good .kpi-icon { color: var(--teal); }
-.tone-warn .kpi-icon { color: var(--danger); }
-.kpi-value { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; line-height: 1.1; }
-.kpi-unit { font-size: 12px; color: var(--muted); margin-left: 2px; }
-.kpi-label { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+        .amount.balance { color: var(--primary); }
+        .amount.income { color: var(--income); }
+        .amount.expense { color: var(--expense); }
 
-.chart-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-}
-.panel-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; color: var(--text); }
-.panel-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.chart-svg { width: 100%; height: auto; display: block; }
-.legend-row { display: flex; gap: 16px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-.legend-row span { display: inline-flex; align-items: center; gap: 5px; }
-.legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+        /* Main Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 24px;
+        }
 
-.mini-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-.mini-table th {
-  text-align: left; color: var(--muted); font-weight: 500;
-  padding: 6px 8px; border-bottom: 1px solid var(--border); font-size: 11.5px;
-}
-.mini-table td { padding: 8px 8px; border-bottom: 1px solid var(--border); }
-.mini-table tr:last-child td { border-bottom: none; }
-.empty-row { text-align: center; color: var(--muted); padding: 20px 0; }
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 16px;
+        }
 
-.badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 500;
-}
-.badge-planned { background: rgba(53,208,186,0.12); color: var(--teal); }
-.badge-unplanned { background: rgba(255,107,74,0.12); color: var(--danger); }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
 
-.form-panel { max-width: 720px; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
-.field { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--muted); }
-.field-wide { grid-column: 1 / -1; }
-.field select, .field input, .field textarea {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 9px 10px;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13px;
-  resize: vertical;
-}
-.field select:focus, .field input:focus, .field textarea:focus {
-  outline: 2px solid var(--amber); outline-offset: 1px;
-}
-.form-error { color: var(--danger); font-size: 12.5px; margin-top: 14px; }
-.form-note { color: var(--teal); font-size: 12.5px; margin-top: 14px; }
-.submit-btn {
-  margin-top: 18px;
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--amber); color: #16171B;
-  border: none; border-radius: 8px;
-  padding: 10px 18px; font-weight: 600; font-size: 13.5px;
-  font-family: inherit; cursor: pointer;
-}
-.submit-btn:hover { filter: brightness(1.06); }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
 
-.asset-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.asset-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px;
-}
-.asset-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.asset-id { font-size: 12px; color: var(--muted); }
-.type-chip { font-size: 10.5px; padding: 3px 7px; border-radius: 20px; font-weight: 500; }
-.type-transformer { background: rgba(124,140,248,0.14); color: var(--indigo); }
-.type-lbs { background: rgba(242,183,5,0.14); color: var(--amber); }
-.type-substation { background: rgba(53,208,186,0.14); color: var(--teal); }
-.asset-name { font-size: 13.5px; font-weight: 500; margin-bottom: 4px; }
-.asset-loc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-.asset-foot { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
+        .form-control:focus {
+            border-color: var(--primary);
+        }
 
-.search-box {
-  display: flex; align-items: center; gap: 6px;
-  background: var(--surface-alt); border: 1px solid var(--border);
-  border-radius: 7px; padding: 6px 10px; color: var(--muted);
-}
-.search-box input {
-  background: transparent; border: none; color: var(--text);
-  font-family: inherit; font-size: 12.5px; outline: none; width: 180px;
-}
+        .type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
 
-@media (max-width: 880px) {
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .chart-grid { grid-template-columns: 1fr; }
-  .form-grid { grid-template-columns: 1fr; }
-  .layout { flex-direction: column; }
-  .rail { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
-}
-</style>
+        .type-btn {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .type-btn.active.income {
+            background: #ecfdf5;
+            border-color: var(--income);
+            color: var(--income);
+        }
+
+        .type-btn.active.expense {
+            background: #fef2f2;
+            border-color: var(--expense);
+            color: var(--expense);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Transaction List */
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .list-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-controls input, .filter-controls button {
+            padding: 6px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .btn-export {
+            background: #f8fafc;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .btn-export:hover {
+            background: #e2e8f0;
+        }
+
+        .transaction-list {
+            list-style: none;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.15s;
+        }
+
+        .transaction-item:hover {
+            background: #f9fafb;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .tx-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tx-title {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .tx-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .tx-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tx-amount {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .tx-amount.income { color: var(--income); }
+        .tx-amount.expense { color: var(--expense); }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .btn-delete:hover {
+            color: var(--expense);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<div class="app-shell">
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-      </span>
-      <div>
-        <div class="brand-title">CMMS · World Class Maintenance</div>
-        <div class="brand-sub">การไฟฟ้านครหลวง เขตสมุทรปราการ</div>
-      </div>
-    </div>
-    <div class="topbar-right">
-      <span class="pill" id="equipCountPill">อุปกรณ์สายป้อน — รายการ</span>
-    </div>
-  </header>
-  <div class="hazard-strip" aria-hidden="true"></div>
+<div class="container">
+    <header>
+        <h1>บันทึกรายรับ - รายจ่าย</h1>
+    </header>
 
-  <div class="layout">
-    <nav class="rail" id="rail">
-      <button class="rail-btn" data-tab="dashboard">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path><path d="M12 2v3M4.2 4.2l2.1 2.1M2 12h3M4.2 19.8l2.1-2.1M12 19v3M17.7 17.7l2.1 2.1M19 12h3M17.7 6.3l2.1-2.1"></path></svg>
-        <span>แดชบอร์ด</span>
-      </button>
-      <button class="rail-btn" data-tab="record">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M9 12h6M9 16h6"></path></svg>
-        <span>บันทึกงาน PM</span>
-      </button>
-      <button class="rail-btn" data-tab="assets">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
-        <span>ทะเบียนอุปกรณ์</span>
-      </button>
-    </nav>
+    <!-- Summary Section -->
+    <div class="summary-grid">
+        <div class="card summary-card">
+            <h3>ยอดคงเหลือสุทธิ</h3>
+            <div class="amount balance" id="total-balance">฿0.00</div>
+        </div>
+        <div class="card summary-card">
+            <h3>รายรับทั้งหมด</h3>
+            <div class="amount income" id="total-income">+฿0.00</div>
+        </div>
+        <div class="card summary-card">
+            <h3>รายจ่ายทั้งหมด</h3>
+            <div class="amount expense" id="total-expense">-฿0.00</div>
+        </div>
+    </div>
 
-    <main class="content" id="content">
-      <div class="loading-state">กำลังโหลดข้อมูล…</div>
-    </main>
-  </div>
+    <!-- Main Content -->
+    <div class="main-grid">
+        <!-- Form Section -->
+        <div class="card">
+            <h2 style="font-size: 1.2rem; margin-bottom: 16px;">เพิ่มรายการใหม่</h2>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label>ประเภท</label>
+                    <div class="type-selector">
+                        <div class="type-btn active expense" data-type="expense" onclick="setType('expense')">รายจ่าย</div>
+                        <div class="type-btn income" data-type="income" onclick="setType('income')">รายรับ</div>
+                    </div>
+                    <input type="hidden" id="type" value="expense">
+                </div>
+
+                <div class="form-group">
+                    <label for="date">วันที่</label>
+                    <input type="date" id="date" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">หมวดหมู่</label>
+                    <select id="category" class="form-control" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">รายละเอียด</label>
+                    <input type="text" id="title" class="form-control" placeholder="เช่น ค่าอาหารกลางวัน, เงินเดือน" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">จำนวนเงิน (บาท)</label>
+                    <input type="number" id="amount" class="form-control" placeholder="0.00" step="0.01" min="0.01" required>
+                </div>
+
+                <button type="submit" class="btn-submit">บันทึกรายการ</button>
+            </form>
+        </div>
+
+        <!-- History Section -->
+        <div class="card">
+            <div class="list-header">
+                <h2>ประวัติรายการ</h2>
+                <div class="filter-controls">
+                    <input type="date" id="filter-date" title="กรองตามวันที่" onchange="renderTransactions()">
+                    <button class="btn-export" onclick="clearFilter()" title="แสดงทั้งหมด">ทั้งหมด</button>
+                    <button class="btn-export" onclick="exportCSV()" title="ดาวน์โหลดไฟล์ CSV">ส่งออก CSV</button>
+                </div>
+            </div>
+            <ul class="transaction-list" id="transaction-list">
+                <!-- Transactions will be rendered here -->
+            </ul>
+        </div>
+    </div>
 </div>
 
 <script>
-(function () {
-  "use strict";
-
-  /* ---------------------------------------------------------------- */
-  /* Reference data                                                     */
-  /* ---------------------------------------------------------------- */
-
-  var EQUIPMENT = [
-    { id: "DT-01", name: "หม้อแปลงจำหน่าย เลขที่ 12", type: "transformer", location: "นิคมฯ บางปู โซน A" },
-    { id: "DT-02", name: "หม้อแปลงจำหน่าย เลขที่ 27", type: "transformer", location: "นิคมฯ บางปู โซน B" },
-    { id: "DT-03", name: "หม้อแปลงจำหน่าย เลขที่ 41", type: "transformer", location: "ถนนสุขุมวิท กม.35" },
-    { id: "LBS-01", name: "สวิตช์ตัดตอน LBS-114", type: "lbs", location: "นิคมฯ บางพลี" },
-    { id: "LBS-02", name: "สวิตช์ตัดตอน LBS-208", type: "lbs", location: "ถนนเทพารักษ์" },
-    { id: "US-01", name: "สถานีไฟฟ้าย่อย USS-06", type: "substation", location: "นิคมฯ บางปู โซน C" },
-    { id: "US-02", name: "สถานีไฟฟ้าย่อย USS-11", type: "substation", location: "แพรกษาใหม่" }
-  ];
-
-  var TYPE_LABEL = {
-    transformer: "หม้อแปลงจำหน่าย",
-    lbs: "สวิตช์ตัดตอน (LBS)",
-    substation: "สถานีไฟฟ้าย่อย"
-  };
-
-  var TECHNICIANS = ["สมชาย ใจดี", "วีระ พงษ์เจริญ", "อรุณ ทองสุข", "ปิยะ แสงจันทร์", "นภา ศรีวิไล"];
-
-  var MONTH_TH = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
-
-  var SEED_ORDERS = [
-    { id: "wo-1", equipmentId: "DT-01", date: "2026-07-14", type: "planned", technician: "สมชาย ใจดี", hours: 3, laborRate: 350, materialCost: 800, notes: "ตรวจวัดค่าฉนวนและอุณหภูมิ" },
-    { id: "wo-2", equipmentId: "LBS-01", date: "2026-07-18", type: "planned", technician: "วีระ พงษ์เจริญ", hours: 2, laborRate: 350, materialCost: 300, notes: "หยอดน้ำมันกลไกตัดตอน" },
-    { id: "wo-3", equipmentId: "US-01", date: "2026-07-21", type: "unplanned", technician: "อรุณ ทองสุข", hours: 6, laborRate: 400, materialCost: 4200, notes: "ฟิวส์ขาด แก้ไขเฉพาะหน้า" },
-    { id: "wo-4", equipmentId: "DT-02", date: "2026-07-27", type: "planned", technician: "ปิยะ แสงจันทร์", hours: 3.5, laborRate: 350, materialCost: 500, notes: "ตรวจจุดต่อสายและรอยรั่วซึม" },
-    { id: "wo-5", equipmentId: "LBS-02", date: "2026-08-02", type: "unplanned", technician: "นภา ศรีวิไล", hours: 5, laborRate: 400, materialCost: 2600, notes: "กลไกตัดตอนค้าง" },
-    { id: "wo-6", equipmentId: "DT-03", date: "2026-08-05", type: "planned", technician: "สมชาย ใจดี", hours: 2.5, laborRate: 350, materialCost: 350, notes: "ตรวจวัดค่าพารามิเตอร์ทางไฟฟ้า" },
-    { id: "wo-7", equipmentId: "US-02", date: "2026-08-09", type: "planned", technician: "วีระ พงษ์เจริญ", hours: 4, laborRate: 350, materialCost: 600, notes: "ตรวจสอบสภาพทางกายภาพภายนอก" },
-    { id: "wo-8", equipmentId: "DT-01", date: "2026-08-13", type: "unplanned", technician: "อรุณ ทองสุข", hours: 7, laborRate: 400, materialCost: 5100, notes: "หม้อแปลงชำรุดกะทันหัน" },
-    { id: "wo-9", equipmentId: "LBS-01", date: "2026-08-18", type: "planned", technician: "ปิยะ แสงจันทร์", hours: 2, laborRate: 350, materialCost: 250, notes: "ตรวจสอบตามรอบเวลา" },
-    { id: "wo-10", equipmentId: "US-01", date: "2026-08-22", type: "planned", technician: "นภา ศรีวิไล", hours: 3, laborRate: 350, materialCost: 400, notes: "ตรวจสอบระบบระบายความร้อน" },
-    { id: "wo-11", equipmentId: "DT-02", date: "2026-08-27", type: "unplanned", technician: "สมชาย ใจดี", hours: 4.5, laborRate: 400, materialCost: 1800, notes: "จุดต่อสายหลวม เกิดความร้อนสูง" },
-    { id: "wo-12", equipmentId: "LBS-02", date: "2026-09-01", type: "planned", technician: "วีระ พงษ์เจริญ", hours: 2, laborRate: 350, materialCost: 300, notes: "ตรวจสอบตามรอบเวลา" },
-    { id: "wo-13", equipmentId: "DT-03", date: "2026-09-04", type: "planned", technician: "อรุณ ทองสุข", hours: 3, laborRate: 350, materialCost: 450, notes: "ตรวจวัดค่าฉนวน" },
-    { id: "wo-14", equipmentId: "US-02", date: "2026-09-08", type: "unplanned", technician: "ปิยะ แสงจันทร์", hours: 5.5, laborRate: 400, materialCost: 3100, notes: "ระบบเตือนภัยแจ้งความผิดปกติ" },
-    { id: "wo-15", equipmentId: "DT-01", date: "2026-09-12", type: "planned", technician: "นภา ศรีวิไล", hours: 3, laborRate: 350, materialCost: 400, notes: "ตรวจสอบตามรอบเวลา" }
-  ];
-
-  var STORAGE_KEY = "mea-cmms-work-orders";
-
-  /* ---------------------------------------------------------------- */
-  /* State                                                              */
-  /* ---------------------------------------------------------------- */
-
-  var state = { orders: [], tab: "dashboard", query: "", saveNote: "" };
-
-  /* ---------------------------------------------------------------- */
-  /* Helpers                                                            */
-  /* ---------------------------------------------------------------- */
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function thb(n) { return "฿" + Math.round(n).toLocaleString("th-TH"); }
-  function numFmt(n, d) {
-    d = d === undefined ? 1 : d;
-    return Number(n).toLocaleString("th-TH", { maximumFractionDigits: d, minimumFractionDigits: 0 });
-  }
-  function equipmentById(id) {
-    for (var i = 0; i < EQUIPMENT.length; i++) if (EQUIPMENT[i].id === id) return EQUIPMENT[i];
-    return null;
-  }
-
-  function computeKPIs(orders) {
-    var planned = orders.filter(function (w) { return w.type === "planned"; });
-    var unplanned = orders.filter(function (w) { return w.type === "unplanned"; });
-    var totalHours = orders.reduce(function (s, w) { return s + Number(w.hours || 0); }, 0);
-    var totalCost = orders.reduce(function (s, w) {
-      return s + Number(w.hours || 0) * Number(w.laborRate || 0) + Number(w.materialCost || 0);
-    }, 0);
-    var plannedPct = orders.length ? (planned.length / orders.length) * 100 : 0;
-    var mttr = unplanned.length
-      ? unplanned.reduce(function (s, w) { return s + Number(w.hours || 0); }, 0) / unplanned.length
-      : 0;
-
-    var dates = orders.map(function (w) { return new Date(w.date).getTime(); }).filter(function (t) { return !isNaN(t); });
-    var spanDays = dates.length ? Math.max(1, (Math.max.apply(null, dates) - Math.min.apply(null, dates)) / 86400000) : 1;
-    var mtbf = unplanned.length
-      ? (spanDays * 24 * EQUIPMENT.length) / unplanned.length
-      : spanDays * 24 * EQUIPMENT.length;
-
-    var laborProductivity = totalHours ? (planned.length / totalHours) * 100 : 0;
-
-    return {
-      totalWO: orders.length, plannedCount: planned.length, unplannedCount: unplanned.length,
-      plannedPct: plannedPct, mttr: mttr, mtbf: mtbf, totalCost: totalCost,
-      totalHours: totalHours, laborProductivity: laborProductivity
+    // หมวดหมู่แยกตามประเภท
+    const categories = {
+        expense: ['อาหารและเครื่องดื่ม', 'เดินทาง', 'ช้อปปิ้ง', 'บิล/ค่าน้ำค่าไฟ', 'ที่อยู่อาศัย', 'สุขภาพ', 'บันเทิง', 'อื่นๆ'],
+        income: ['เงินเดือน', 'รายได้เสริม', 'โบนัส', 'เงินปันผล/ลงทุน', 'ของขวัญ', 'อื่นๆ']
     };
-  }
 
-  function monthlyPlannedVsUnplanned(orders) {
-    var buckets = {};
-    orders.forEach(function (w) {
-      var d = new Date(w.date);
-      var key = d.getFullYear() + "-" + d.getMonth();
-      if (!buckets[key]) buckets[key] = { label: MONTH_TH[d.getMonth()], planned: 0, unplanned: 0, sortT: d.getFullYear() * 12 + d.getMonth() };
-      if (w.type === "planned") buckets[key].planned += 1; else buckets[key].unplanned += 1;
-    });
-    return Object.keys(buckets).map(function (k) { return buckets[k]; }).sort(function (a, b) { return a.sortT - b.sortT; });
-  }
+    // โหลดข้อมูลจาก LocalStorage
+    let transactions = JSON.parse(localStorage.getItem('daily_transactions')) || [];
 
-  function costTrend(orders) {
-    var buckets = {};
-    orders.forEach(function (w) {
-      var d = new Date(w.date);
-      var key = d.getFullYear() + "-" + d.getMonth();
-      var cost = Number(w.hours || 0) * Number(w.laborRate || 0) + Number(w.materialCost || 0);
-      if (!buckets[key]) buckets[key] = { label: MONTH_TH[d.getMonth()], cost: 0, sortT: d.getFullYear() * 12 + d.getMonth() };
-      buckets[key].cost += cost;
-    });
-    return Object.keys(buckets).map(function (k) { return buckets[k]; }).sort(function (a, b) { return a.sortT - b.sortT; });
-  }
+    // Elements
+    const form = document.getElementById('transaction-form');
+    const typeInput = document.getElementById('type');
+    const dateInput = document.getElementById('date');
+    const categorySelect = document.getElementById('category');
+    const titleInput = document.getElementById('title');
+    const amountInput = document.getElementById('amount');
+    const listEl = document.getElementById('transaction-list');
+    const filterDateInput = document.getElementById('filter-date');
 
-  function costByGroup(orders) {
-    var groups = { transformer: 0, lbs: 0, substation: 0 };
-    orders.forEach(function (w) {
-      var eq = equipmentById(w.equipmentId);
-      if (!eq) return;
-      groups[eq.type] += Number(w.hours || 0) * Number(w.laborRate || 0) + Number(w.materialCost || 0);
-    });
-    return [
-      { label: "หม้อแปลง", cost: groups.transformer },
-      { label: "LBS", cost: groups.lbs },
-      { label: "สถานีย่อย", cost: groups.substation }
-    ];
-  }
-
-  /* ---------------------------------------------------------------- */
-  /* SVG chart builders                                                 */
-  /* ---------------------------------------------------------------- */
-
-  function stackedBarSVG(data) {
-    var w = 600, h = 240, padL = 34, padR = 10, padT = 10, padB = 28;
-    var maxVal = Math.max(1, Math.max.apply(null, data.map(function (d) { return d.planned + d.unplanned; })));
-    var chartW = w - padL - padR, chartH = h - padT - padB;
-    var n = data.length || 1;
-    var step = chartW / n;
-    var bw = Math.min(46, step * 0.5);
-    var grid = "", bars = "";
-    var ticks = 4;
-    for (var i = 0; i <= ticks; i++) {
-      var val = Math.round(maxVal * i / ticks);
-      var y = padT + chartH - (chartH * i / ticks);
-      grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="#2A2E38" stroke-width="1"/>';
-      grid += '<text x="' + (padL - 6) + '" y="' + (y + 3) + '" text-anchor="end" font-size="10" fill="#9098A8" font-family="IBM Plex Mono, monospace">' + val + '</text>';
+    // ตั้งค่าเริ่มต้นเมื่อเปิดหน้าเว็บ
+    function init() {
+        // ตั้งวันที่ปัจจุบันเป็นค่าเริ่มต้น
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        
+        updateCategoryOptions('expense');
+        updateSummary();
+        renderTransactions();
     }
-    data.forEach(function (d, idx) {
-      var x = padL + step * idx + (step - bw) / 2;
-      var plannedH = chartH * d.planned / maxVal;
-      var unplannedH = chartH * d.unplanned / maxVal;
-      bars += '<rect x="' + x + '" y="' + (padT + chartH - unplannedH) + '" width="' + bw + '" height="' + unplannedH + '" fill="#FF6B4A" rx="2"/>';
-      bars += '<rect x="' + x + '" y="' + (padT + chartH - unplannedH - plannedH) + '" width="' + bw + '" height="' + plannedH + '" fill="#35D0BA" rx="2"/>';
-      bars += '<text x="' + (x + bw / 2) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="11" fill="#9098A8">' + esc(d.label) + '</text>';
-    });
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" class="chart-svg">' + grid + bars + '</svg>';
-  }
 
-  function lineSVG(data) {
-    var w = 600, h = 240, padL = 44, padR = 14, padT = 14, padB = 28;
-    var maxVal = Math.max(1, Math.max.apply(null, data.map(function (d) { return d.cost; })));
-    var chartW = w - padL - padR, chartH = h - padT - padB;
-    var n = data.length;
-    var stepX = n > 1 ? chartW / (n - 1) : 0;
-    var points = data.map(function (d, i) {
-      var x = padL + (n > 1 ? stepX * i : chartW / 2);
-      var y = padT + chartH - chartH * d.cost / maxVal;
-      return { x: x, y: y, d: d };
-    });
-    var path = points.map(function (p, i) { return (i === 0 ? "M" : "L") + p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
-    var grid = "", ticks = 4;
-    for (var i = 0; i <= ticks; i++) {
-      var val = Math.round(maxVal * i / ticks);
-      var y = padT + chartH - (chartH * i / ticks);
-      grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="#2A2E38" stroke-width="1"/>';
-      grid += '<text x="' + (padL - 6) + '" y="' + (y + 3) + '" text-anchor="end" font-size="10" fill="#9098A8" font-family="IBM Plex Mono, monospace">' + (val / 1000).toFixed(0) + 'k</text>';
+    // สลับประเภทรายรับ/รายจ่าย
+    function setType(type) {
+        typeInput.value = type;
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.dataset.type === type) {
+                btn.classList.add('active');
+            }
+        });
+        updateCategoryOptions(type);
     }
-    var dots = points.map(function (p) { return '<circle cx="' + p.x + '" cy="' + p.y + '" r="3.5" fill="#F2B705"/>'; }).join("");
-    var labels = points.map(function (p) { return '<text x="' + p.x + '" y="' + (h - 8) + '" text-anchor="middle" font-size="11" fill="#9098A8">' + esc(p.d.label) + '</text>'; }).join("");
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" class="chart-svg">' + grid + '<path d="' + path + '" fill="none" stroke="#F2B705" stroke-width="2.5"/>' + dots + labels + '</svg>';
-  }
 
-  function hbarSVG(data) {
-    var w = 600, h = 180, padL = 90, padR = 60, padT = 10, padB = 10;
-    var maxVal = Math.max(1, Math.max.apply(null, data.map(function (d) { return d.cost; })));
-    var chartW = w - padL - padR;
-    var n = data.length;
-    var rowH = (h - padT - padB) / n;
-    var bars = "";
-    data.forEach(function (d, i) {
-      var bw = chartW * d.cost / maxVal;
-      var y = padT + i * rowH + rowH * 0.25;
-      var bh = rowH * 0.5;
-      bars += '<text x="' + (padL - 8) + '" y="' + (y + bh / 2 + 4) + '" text-anchor="end" font-size="11" fill="#9098A8">' + esc(d.label) + '</text>';
-      bars += '<rect x="' + padL + '" y="' + y + '" width="' + bw + '" height="' + bh + '" fill="#7C8CF8" rx="2"/>';
-      bars += '<text x="' + (padL + bw + 6) + '" y="' + (y + bh / 2 + 4) + '" font-size="10.5" fill="#9098A8" font-family="IBM Plex Mono, monospace">' + thb(d.cost) + '</text>';
-    });
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" class="chart-svg">' + bars + '</svg>';
-  }
-
-  /* ---------------------------------------------------------------- */
-  /* Small render helpers                                               */
-  /* ---------------------------------------------------------------- */
-
-  function kpiCard(iconSvg, label, value, unit, tone) {
-    return '<div class="kpi-card tone-' + (tone || "default") + '">' +
-      '<div class="kpi-icon">' + iconSvg + '</div>' +
-      '<div class="kpi-body">' +
-        '<div class="kpi-value">' + value + (unit ? '<span class="kpi-unit">' + unit + '</span>' : '') + '</div>' +
-        '<div class="kpi-label">' + label + '</div>' +
-      '</div></div>';
-  }
-
-  function typeBadge(type) {
-    var isPlanned = type === "planned";
-    var icon = isPlanned
-      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>'
-      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>';
-    return '<span class="badge ' + (isPlanned ? "badge-planned" : "badge-unplanned") + '">' + icon + (isPlanned ? "ตามแผน" : "ฉุกเฉิน") + '</span>';
-  }
-
-  var ICON = {
-    check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
-    clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
-    gauge: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>',
-    wallet: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>',
-    users: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
-    plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>',
-    search: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'
-  };
-
-  /* ---------------------------------------------------------------- */
-  /* Views                                                              */
-  /* ---------------------------------------------------------------- */
-
-  function renderDashboard() {
-    var kpis = computeKPIs(state.orders);
-    var monthly = monthlyPlannedVsUnplanned(state.orders);
-    var trend = costTrend(state.orders);
-    var byGroup = costByGroup(state.orders);
-    var recent = state.orders.slice(0, 6);
-
-    var kpiHtml =
-      kpiCard(ICON.check, "งานตามแผน (เป้าหมาย ≥ 90%)", numFmt(kpis.plannedPct, 0), "%", kpis.plannedPct >= 90 ? "good" : "warn") +
-      kpiCard(ICON.clock, "MTTR เฉลี่ยต่อครั้ง (เป้าหมาย: ลดลง)", numFmt(kpis.mttr), " ชม.") +
-      kpiCard(ICON.gauge, "MTBF โดยประมาณ (เป้าหมาย: เพิ่มขึ้น)", numFmt(kpis.mtbf, 0), " ชม.") +
-      kpiCard(ICON.wallet, "ต้นทุนบำรุงรักษารวม", thb(kpis.totalCost), "") +
-      kpiCard(ICON.users, "ผลิตภาพแรงงาน", numFmt(kpis.laborProductivity), " งาน/100ชม.");
-
-    var recentRows = recent.map(function (w) {
-      var eq = equipmentById(w.equipmentId);
-      return "<tr><td class=\"mono\">" + esc(w.date) + "</td><td>" + esc(eq ? eq.name : w.equipmentId) + "</td><td>" + typeBadge(w.type) + "</td><td>" + esc(w.technician) + "</td></tr>";
-    }).join("");
-
-    return (
-      '<div class="view">' +
-        '<div class="view-head"><h1>ภาพรวมประสิทธิภาพงานบำรุงรักษา</h1>' +
-        '<p>ตัวชี้วัดคำนวณจากใบสั่งงานทั้งหมด ' + kpis.totalWO + ' รายการ ในระบบ</p></div>' +
-        '<div class="kpi-grid">' + kpiHtml + '</div>' +
-        '<div class="chart-grid">' +
-          '<div class="panel"><div class="panel-title">งานตามแผน เทียบกับ งานฉุกเฉิน รายเดือน</div>' +
-            stackedBarSVG(monthly) +
-            '<div class="legend-row"><span><i class="legend-dot" style="background:#35D0BA"></i>ตามแผน</span><span><i class="legend-dot" style="background:#FF6B4A"></i>ฉุกเฉิน</span></div>' +
-          '</div>' +
-          '<div class="panel"><div class="panel-title">แนวโน้มต้นทุนบำรุงรักษา (บาท/เดือน)</div>' + lineSVG(trend) + '</div>' +
-          '<div class="panel"><div class="panel-title">ต้นทุนแยกตามกลุ่มอุปกรณ์</div>' + hbarSVG(byGroup) + '</div>' +
-          '<div class="panel"><div class="panel-title">ใบสั่งงานล่าสุด</div>' +
-            '<table class="mini-table"><thead><tr><th>วันที่</th><th>อุปกรณ์</th><th>ประเภท</th><th>ช่าง</th></tr></thead>' +
-            '<tbody>' + recentRows + '</tbody></table>' +
-          '</div>' +
-        '</div>' +
-      '</div>'
-    );
-  }
-
-  function renderRecord() {
-    var options = EQUIPMENT.map(function (eq) { return '<option value="' + eq.id + '">' + eq.id + ' — ' + esc(eq.name) + '</option>'; }).join("");
-    var techOptions = TECHNICIANS.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join("");
-
-    return (
-      '<div class="view">' +
-        '<div class="view-head"><h1>บันทึกผลงาน PM หน้างาน</h1>' +
-        '<p>บันทึกใบสั่งงานแบบดิจิทัล แทนการจดบนกระดาษ เพื่อคำนวณต้นทุนและ KPI แบบเรียลไทม์</p></div>' +
-        '<form class="panel form-panel" id="orderForm">' +
-          '<div class="form-grid">' +
-            '<label class="field"><span>อุปกรณ์สายป้อน</span><select id="f-equipmentId">' + options + '</select></label>' +
-            '<label class="field"><span>วันที่ปฏิบัติงาน</span><input type="date" id="f-date" value="2026-09-15"></label>' +
-            '<label class="field"><span>ประเภทงาน</span><select id="f-type"><option value="planned">ตามแผน (Preventive)</option><option value="unplanned">ฉุกเฉิน (Breakdown)</option></select></label>' +
-            '<label class="field"><span>ผู้ปฏิบัติงาน</span><select id="f-technician">' + techOptions + '</select></label>' +
-            '<label class="field"><span>ชั่วโมงที่ใช้ปฏิบัติงาน</span><input type="number" step="0.5" min="0" placeholder="เช่น 2.5" id="f-hours"></label>' +
-            '<label class="field"><span>อัตราค่าแรง (บาท/ชม.)</span><input type="number" step="10" min="0" id="f-laborRate" value="350"></label>' +
-            '<label class="field"><span>ค่าวัสดุ/อะไหล่ (บาท)</span><input type="number" step="50" min="0" id="f-materialCost" value="0"></label>' +
-            '<label class="field field-wide"><span>บันทึกเพิ่มเติม</span><textarea rows="2" placeholder="รายละเอียดงานที่ตรวจพบหรือดำเนินการ" id="f-notes"></textarea></label>' +
-          '</div>' +
-          '<div id="formMsg"></div>' +
-          '<button type="submit" class="submit-btn">' + ICON.plus + 'บันทึกใบสั่งงาน</button>' +
-        '</form>' +
-      '</div>'
-    );
-  }
-
-  function assetsRowsHtml() {
-    var q = state.query.trim().toLowerCase();
-    var filtered = state.orders.filter(function (w) {
-      if (!q) return true;
-      var eq = equipmentById(w.equipmentId);
-      return (eq && eq.name.toLowerCase().indexOf(q) !== -1) ||
-        w.technician.toLowerCase().indexOf(q) !== -1 ||
-        w.equipmentId.toLowerCase().indexOf(q) !== -1;
-    });
-    if (!filtered.length) return '<tr><td colspan="6" class="empty-row">ไม่พบรายการที่ตรงกับคำค้นหา</td></tr>';
-    return filtered.map(function (w) {
-      var eq = equipmentById(w.equipmentId);
-      var cost = Number(w.hours || 0) * Number(w.laborRate || 0) + Number(w.materialCost || 0);
-      return "<tr><td class=\"mono\">" + esc(w.date) + "</td><td>" + esc(eq ? eq.name : w.equipmentId) + "</td><td>" + typeBadge(w.type) +
-        "</td><td>" + esc(w.technician) + "</td><td class=\"mono\">" + numFmt(w.hours) + "</td><td class=\"mono\">" + thb(cost) + "</td></tr>";
-    }).join("");
-  }
-
-  function renderAssets() {
-    function lastPmFor(id) {
-      var forEq = state.orders.filter(function (w) { return w.equipmentId === id; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-      return forEq[0] ? forEq[0].date : "—";
+    // อัปเดตตัวเลือกหมวดหมู่
+    function updateCategoryOptions(type) {
+        categorySelect.innerHTML = '';
+        categories[type].forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat;
+            option.textContent = cat;
+            categorySelect.appendChild(option);
+        });
     }
-    var cards = EQUIPMENT.map(function (eq) {
-      return '<div class="asset-card">' +
-        '<div class="asset-card-top"><span class="mono asset-id">' + eq.id + '</span><span class="type-chip type-' + eq.type + '">' + TYPE_LABEL[eq.type] + '</span></div>' +
-        '<div class="asset-name">' + esc(eq.name) + '</div>' +
-        '<div class="asset-loc">' + esc(eq.location) + '</div>' +
-        '<div class="asset-foot"><span>PM ล่าสุด</span><span class="mono">' + lastPmFor(eq.id) + '</span></div>' +
-      '</div>';
-    }).join("");
 
-    return (
-      '<div class="view">' +
-        '<div class="view-head"><h1>ทะเบียนอุปกรณ์สายป้อน</h1>' +
-        '<p>หม้อแปลงจำหน่าย สวิตช์ตัดตอน (LBS) และสถานีไฟฟ้าย่อย ในความรับผิดชอบของเขตสมุทรปราการ</p></div>' +
-        '<div class="asset-grid">' + cards + '</div>' +
-        '<div class="panel">' +
-          '<div class="panel-title-row"><div class="panel-title">ประวัติใบสั่งงานทั้งหมด</div>' +
-            '<div class="search-box">' + ICON.search + '<input id="searchInput" placeholder="ค้นหาอุปกรณ์หรือช่าง…" value="' + esc(state.query) + '"></div>' +
-          '</div>' +
-          '<table class="mini-table"><thead><tr><th>วันที่</th><th>อุปกรณ์</th><th>ประเภท</th><th>ช่าง</th><th>ชั่วโมง</th><th>ต้นทุน</th></tr></thead>' +
-          '<tbody id="assetsTbody">' + assetsRowsHtml() + '</tbody></table>' +
-        '</div>' +
-      '</div>'
-    );
-  }
+    // ฟอร์แมตตัวเลขเป็นสกุลเงิน
+    function formatCurrency(num) {
+        return '฿' + Number(num).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
 
-  /* ---------------------------------------------------------------- */
-  /* Render + wiring                                                    */
-  /* ---------------------------------------------------------------- */
+    // ฟอร์แมตวันที่ให้สวยงาม
+    function formatDate(dateStr) {
+        const options = { year: 'numeric', month: 'short', day: 'numeric' };
+        return new Date(dateStr).toLocaleDateString('th-TH', options);
+    }
 
-  function renderNav() {
-    var btns = document.querySelectorAll(".rail-btn");
-    btns.forEach(function (b) {
-      b.classList.toggle("active", b.getAttribute("data-tab") === state.tab);
-    });
-  }
+    // อัปเดตยอดรวมด้านบน
+    function updateSummary() {
+        const filterDate = filterDateInput.value;
+        const targetData = filterDate 
+            ? transactions.filter(t => t.date === filterDate) 
+            : transactions;
 
-  function renderContent() {
-    var el = document.getElementById("content");
-    if (state.tab === "dashboard") el.innerHTML = renderDashboard();
-    else if (state.tab === "record") el.innerHTML = renderRecord();
-    else el.innerHTML = renderAssets();
-    wireContent();
-  }
+        const income = targetData
+            .filter(t => t.type === 'income')
+            .reduce((acc, t) => acc + t.amount, 0);
 
-  function wireContent() {
-    if (state.tab === "record") {
-      var form = document.getElementById("orderForm");
-      form.addEventListener("submit", function (e) {
+        const expense = targetData
+            .filter(t => t.type === 'expense')
+            .reduce((acc, t) => acc + t.amount, 0);
+
+        const balance = income - expense;
+
+        document.getElementById('total-balance').textContent = formatCurrency(balance);
+        document.getElementById('total-income').textContent = '+' + formatCurrency(income);
+        document.getElementById('total-expense').textContent = '-' + formatCurrency(expense);
+    }
+
+    // แสดงรายการธุรกรรม
+    function renderTransactions() {
+        listEl.innerHTML = '';
+        const filterDate = filterDateInput.value;
+
+        // กรองและเรียงลำดับจากวันที่ล่าสุด
+        let filtered = transactions
+            .filter(t => !filterDate || t.date === filterDate)
+            .sort((a, b) => new Date(b.date) - new Date(a.date) || b.id - a.id);
+
+        updateSummary();
+
+        if (filtered.length === 0) {
+            listEl.innerHTML = '<div class="empty-state">ยังไม่มีรายการบันทึกในช่วงเวลานี้</div>';
+            return;
+        }
+
+        filtered.forEach(tx => {
+            const li = document.createElement('li');
+            li.className = 'transaction-item';
+            const sign = tx.type === 'income' ? '+' : '-';
+            
+            li.innerHTML = `
+                <div class="tx-info">
+                    <span class="tx-title">${tx.title}</span>
+                    <span class="tx-meta">${formatDate(tx.date)} • ${tx.category}</span>
+                </div>
+                <div class="tx-right">
+                    <span class="tx-amount ${tx.type}">${sign}${formatCurrency(tx.amount)}</span>
+                    <button class="btn-delete" onclick="deleteTransaction(${tx.id})" title="ลบรายการ">✕</button>
+                </div>
+            `;
+            listEl.appendChild(li);
+        });
+    }
+
+    // เพิ่มรายการใหม่
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
-        var equipmentId = document.getElementById("f-equipmentId").value;
-        var date = document.getElementById("f-date").value;
-        var hours = document.getElementById("f-hours").value;
-        var msg = document.getElementById("formMsg");
-        if (!equipmentId || !date) {
-          msg.innerHTML = '<div class="form-error">กรุณาเลือกอุปกรณ์และวันที่ปฏิบัติงาน</div>';
-          return;
-        }
-        if (!hours || Number(hours) <= 0) {
-          msg.innerHTML = '<div class="form-error">กรุณาระบุชั่วโมงปฏิบัติงานที่มากกว่า 0</div>';
-          return;
-        }
-        var order = {
-          id: "wo-" + Date.now(),
-          equipmentId: equipmentId,
-          date: date,
-          type: document.getElementById("f-type").value,
-          technician: document.getElementById("f-technician").value,
-          hours: Number(hours),
-          laborRate: Number(document.getElementById("f-laborRate").value || 0),
-          materialCost: Number(document.getElementById("f-materialCost").value || 0),
-          notes: document.getElementById("f-notes").value
+
+        const newTx = {
+            id: Date.now(),
+            type: typeInput.value,
+            date: dateInput.value,
+            category: categorySelect.value,
+            title: titleInput.value.trim(),
+            amount: parseFloat(amountInput.value)
         };
-        state.orders.unshift(order);
-        saveOrders(state.orders);
-        msg.innerHTML = '<div class="form-note">บันทึกใบสั่งงานเรียบร้อย</div>';
-        document.getElementById("f-hours").value = "";
-        document.getElementById("f-materialCost").value = "0";
-        document.getElementById("f-notes").value = "";
-      });
-    }
-    if (state.tab === "assets") {
-      var input = document.getElementById("searchInput");
-      input.addEventListener("input", function (e) {
-        state.query = e.target.value;
-        document.getElementById("assetsTbody").innerHTML = assetsRowsHtml();
-      });
-    }
-  }
 
-  /* ---------------------------------------------------------------- */
-  /* Storage                                                            */
-  /* ---------------------------------------------------------------- */
+        transactions.push(newTx);
+        saveData();
+        
+        // รีเซ็ตเฉพาะช่องรายละเอียดและจำนวนเงิน
+        titleInput.value = '';
+        amountInput.value = '';
+        titleInput.focus();
 
-  function saveOrders(next) {
-    try {
-      window.storage.set(STORAGE_KEY, JSON.stringify(next), false).catch(function () {});
-    } catch (e) { /* best effort */ }
-  }
-
-  function loadOrders() {
-    return Promise.resolve()
-      .then(function () { return window.storage.get(STORAGE_KEY, false); })
-      .then(function (res) {
-        if (res && res.value) return JSON.parse(res.value);
-        saveOrders(SEED_ORDERS);
-        return SEED_ORDERS;
-      })
-      .catch(function () { return SEED_ORDERS; });
-  }
-
-  /* ---------------------------------------------------------------- */
-  /* Init                                                               */
-  /* ---------------------------------------------------------------- */
-
-  document.getElementById("equipCountPill").textContent = "อุปกรณ์สายป้อน " + EQUIPMENT.length + " รายการ";
-
-  document.querySelectorAll(".rail-btn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.tab = b.getAttribute("data-tab");
-      renderNav();
-      renderContent();
+        renderTransactions();
     });
-  });
 
-  loadOrders().then(function (orders) {
-    state.orders = orders;
-    renderNav();
-    renderContent();
-  });
-})();
+    // ลบรายการ
+    function deleteTransaction(id) {
+        if (confirm('ต้องการลบรายการนี้ใช่หรือไม่?')) {
+            transactions = transactions.filter(t => t.id !== id);
+            saveData();
+            renderTransactions();
+        }
+    }
+
+    // บันทึกลง LocalStorage
+    function saveData() {
+        localStorage.setItem('daily_transactions', JSON.stringify(transactions));
+    }
+
+    // ล้างตัวกรองวันที่
+    function clearFilter() {
+        filterDateInput.value = '';
+        renderTransactions();
+    }
+
+    // ส่งออกข้อมูลเป็นไฟล์ CSV (เปิดใน Excel ได้)
+    function exportCSV() {
+        if (transactions.length === 0) {
+            alert('ไม่มีข้อมูลสำหรับส่งออก');
+            return;
+        }
+
+        // ใส่ BOM (\uFEFF) เพื่อให้ Excel อ่านภาษาไทยได้ถูกต้อง
+        let csvContent = "\uFEFFวันที่,ประเภท,หมวดหมู่,รายละเอียด,จำนวนเงิน\n";
+        
+        transactions.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(t => {
+            const typeText = t.type === 'income' ? 'รายรับ' : 'รายจ่าย';
+            const row = `${t.date},${typeText},"${t.category}","${t.title}",${t.amount}`;
+            csvContent += row + "\n";
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", `รายรับรายจ่าย_${new Date().toISOString().split('T')[0]}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // เริ่มทำงาน
+    init();
 </script>
+
 </body>
 </html>
