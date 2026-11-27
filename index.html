@@ -5,12 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eaf2ff">
-<title>HERO WALLET | My Finance</title>
-
+<title>ANDREW WALLET</title>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
+:root {
  --blue:#4779bd;
  --blue2:#75a3df;
  --bg:#edf3fb;
@@ -20,14 +19,8 @@
  --red:#e77f89;
  --line:#e8edf5;
 }
-
 *{box-sizing:border-box}
-
-html{
- scroll-behavior:smooth;
- scroll-padding-top:15px;
-}
-
+html{scroll-behavior:smooth;scroll-padding-top:15px}
 body{
  margin:0;
  background:linear-gradient(140deg,#eaf2ff,#f7f9fc,#e9f4f1);
@@ -35,399 +28,120 @@ body{
  font-family:'Kanit',sans-serif;
  font-size:15px;
 }
-
 button,input,select{font-family:inherit}
 button{cursor:pointer}
-
-.app{
- max-width:1150px;
- margin:auto;
- padding:20px;
-}
-
+.app{max-width:1150px;margin:auto;padding:20px}
 .topbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin-bottom:18px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-bottom:18px
 }
-
-.logo{
- display:flex;
- align-items:center;
- gap:10px;
- font-size:22px;
- font-weight:700;
-}
-
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700}
 .logo-icon{
- width:45px;
- height:45px;
- display:grid;
- place-items:center;
- background:var(--blue);
- color:white;
- border-radius:15px;
- font-size:24px;
+ width:45px;height:45px;display:grid;place-items:center;
+ background:var(--blue);color:white;border-radius:15px;font-size:24px
 }
-
 .clock{
- background:white;
- padding:8px 13px;
- border-radius:14px;
- font-size:12px;
- text-align:right;
- color:var(--blue);
- border:1px solid var(--line);
+ background:white;padding:8px 13px;border-radius:14px;
+ font-size:12px;text-align:right;color:var(--blue);
+ border:1px solid var(--line)
 }
-
-.clock strong{
- display:block;
- font-size:16px;
-}
-
+.clock strong{display:block;font-size:16px}
 .hero{
- position:relative;
- overflow:hidden;
+ position:relative;overflow:hidden;
  background:linear-gradient(120deg,#c9e1ff,#e6efff 60%,#d8e9ff);
- border-radius:25px;
- padding:25px;
- min-height:185px;
- margin-bottom:18px;
+ border-radius:25px;padding:25px;min-height:185px;margin-bottom:18px
 }
-
-.hero h1{
- font-size:28px;
- margin:0 0 5px;
- font-weight:600;
-}
-
-.hero p{
- margin:0;
- color:#58749b;
-}
-
+.hero h1{font-size:28px;margin:0 0 5px;font-weight:600}
+.hero p{margin:0;color:#58749b}
 .hero-tag{
- display:inline-block;
- margin-top:15px;
- background:#ffffffa8;
- padding:8px 13px;
- border-radius:13px;
- font-size:12px;
+ display:inline-block;margin-top:15px;background:#ffffffa8;
+ padding:8px 13px;border-radius:13px;font-size:12px
 }
-
-.hero-art{
- position:absolute;
- right:18px;
- bottom:0;
- height:175px;
-}
-
-.hero-art svg{
- width:175px;
- height:175px;
-}
-
-.grid{
- display:grid;
- grid-template-columns:1.3fr 1fr;
- gap:18px;
-}
-
+.hero-art{position:absolute;right:18px;bottom:0;height:175px}
+.hero-art svg{width:175px;height:175px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
 .card{
- background:white;
- border-radius:22px;
- padding:20px;
- margin-bottom:18px;
- box-shadow:0 5px 18px #2637500a;
- border:1px solid #ffffff;
+ background:white;border-radius:22px;padding:20px;margin-bottom:18px;
+ box-shadow:0 5px 18px #2637500a;border:1px solid #ffffff
 }
-
 .card-title{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:16px;
- font-size:17px;
- font-weight:600;
- gap:8px;
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:16px;font-size:17px;font-weight:600;gap:8px
 }
-
 .balance-card{
  background:linear-gradient(135deg,#456a9c,#344e73);
- color:white;
- border-radius:23px;
- padding:23px;
- margin-bottom:15px;
+ color:white;border-radius:23px;padding:23px;margin-bottom:15px
 }
-
-.balance-label{
- color:#d4e2f6;
- font-size:14px;
-}
-
-.balance-number{
- font-size:35px;
- font-weight:600;
- margin:5px 0;
- overflow-wrap:anywhere;
-}
-
-.balance-foot{
- display:flex;
- justify-content:space-between;
- gap:10px;
- color:#d4e2f6;
- font-size:12px;
-}
-
-.stats{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin-bottom:18px;
-}
-
-.stat{
- background:#e5f5ef;
- border-radius:18px;
- padding:17px;
- min-width:0;
-}
-
+.balance-label{color:#d4e2f6;font-size:14px}
+.balance-number{font-size:35px;font-weight:600;margin:5px 0;overflow-wrap:anywhere}
+.balance-foot{display:flex;justify-content:space-between;gap:10px;color:#d4e2f6;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.stat{background:#e5f5ef;border-radius:18px;padding:17px;min-width:0}
 .stat.expense{background:#fff0f0}
-
-.stat-title{
- font-size:13px;
- color:#53677e;
-}
-
-.stat-num{
- font-size:22px;
- font-weight:600;
- margin-top:5px;
- overflow-wrap:anywhere;
-}
-
+.stat-title{font-size:13px;color:#53677e}
+.stat-num{font-size:22px;font-weight:600;margin-top:5px;overflow-wrap:anywhere}
 .green{color:#429775}
 .red{color:#d76c76}
-
-.chart-area{
- display:flex;
- justify-content:center;
- align-items:center;
- flex-wrap:wrap;
- gap:25px;
-}
-
+.chart-area{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:25px}
 .donut{
- width:175px;
- height:175px;
- border-radius:50%;
- background:#edf2f8;
- display:grid;
- place-items:center;
- flex-shrink:0;
+ width:175px;height:175px;border-radius:50%;background:#edf2f8;
+ display:grid;place-items:center;flex-shrink:0
 }
-
 .donut-inner{
- width:112px;
- height:112px;
- border-radius:50%;
- background:white;
- display:grid;
- place-items:center;
- text-align:center;
+ width:112px;height:112px;border-radius:50%;background:white;
+ display:grid;place-items:center;text-align:center
 }
-
 .donut-inner strong{font-size:18px}
-
 .legend{min-width:140px;flex:1}
-
-.legend-item{
- display:flex;
- justify-content:space-between;
- gap:10px;
- font-size:13px;
- margin:12px 0;
-}
-
-.dot{
- width:10px;
- height:10px;
- display:inline-block;
- border-radius:50%;
- margin-right:7px;
-}
-
+.legend-item{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:12px 0}
+.dot{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:7px}
 .form-group{margin-bottom:14px}
-
-.form-group label{
- display:block;
- font-size:14px;
- margin-bottom:7px;
+.form-group label{display:block;font-size:14px;margin-bottom:7px}
+.form-group input,.form-group select{
+ width:100%;height:48px;padding:10px 13px;border-radius:13px;
+ border:1px solid #dce5f1;background:#f8faff;color:var(--text);
+ font-size:15px;outline:none
 }
-
-.form-group input,
-.form-group select{
- width:100%;
- height:48px;
- padding:10px 13px;
- border-radius:13px;
- border:1px solid #dce5f1;
- background:#f8faff;
- color:var(--text);
- font-size:15px;
- outline:none;
-}
-
-.form-group input:focus,
-.form-group select:focus{
- border-color:var(--blue);
-}
-
-.type-switch{
- display:flex;
- gap:10px;
- margin-bottom:17px;
-}
-
+.form-group input:focus,.form-group select:focus{border-color:var(--blue)}
+.type-switch{display:flex;gap:10px;margin-bottom:17px}
 .type-btn{
- flex:1;
- min-height:47px;
- border:1px solid var(--line);
- border-radius:13px;
- background:#f4f7fc;
- color:var(--text);
- font-size:14px;
+ flex:1;min-height:47px;border:1px solid var(--line);
+ border-radius:13px;background:#f4f7fc;color:var(--text);font-size:14px
 }
-
-.active-income{
- background:#e4f5ed;
- border-color:#7ac1a3;
- color:#328362;
-}
-
-.active-expense{
- background:#fff0f0;
- border-color:#e98a91;
- color:#c85e68;
-}
-
+.active-income{background:#e4f5ed;border-color:#7ac1a3;color:#328362}
+.active-expense{background:#fff0f0;border-color:#e98a91;color:#c85e68}
 .submit-btn{
- width:100%;
- min-height:51px;
- border:0;
- border-radius:14px;
+ width:100%;min-height:51px;border:0;border-radius:14px;
  background:linear-gradient(120deg,#4779bd,#6594d2);
- color:white;
- font-size:16px;
- font-weight:600;
+ color:white;font-size:16px;font-weight:600
 }
-
-.transaction{
- display:flex;
- align-items:center;
- gap:9px;
- padding:12px 0;
- border-bottom:1px solid var(--line);
-}
-
+.transaction{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid var(--line)}
 .transaction:last-child{border-bottom:0}
-
 .tx-icon{
- width:40px;
- height:40px;
- border-radius:13px;
- background:#eef4fc;
- display:grid;
- place-items:center;
- font-size:18px;
- flex-shrink:0;
+ width:40px;height:40px;border-radius:13px;background:#eef4fc;
+ display:grid;place-items:center;font-size:18px;flex-shrink:0
 }
-
-.tx-info{
- flex:1;
- min-width:0;
-}
-
-.tx-name{
- font-size:14px;
- font-weight:500;
- overflow-wrap:anywhere;
-}
-
-.tx-date{
- color:var(--muted);
- font-size:11px;
-}
-
-.tx-amount{
- text-align:right;
- font-size:13px;
- font-weight:600;
- white-space:nowrap;
-}
-
-.delete{
- border:0;
- background:none;
- color:#a8b2c1;
- font-size:21px;
- padding:5px;
-}
-
+.tx-info{flex:1;min-width:0}
+.tx-name{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.tx-date{color:var(--muted);font-size:11px}
+.tx-amount{text-align:right;font-size:13px;font-weight:600;white-space:nowrap}
+.delete{border:0;background:none;color:#a8b2c1;font-size:21px;padding:5px}
 .filter{
- width:100%;
- padding:11px;
- border:1px solid var(--line);
- border-radius:12px;
- background:#f8faff;
- margin-bottom:10px;
- font-size:14px;
+ width:100%;padding:11px;border:1px solid var(--line);
+ border-radius:12px;background:#f8faff;margin-bottom:10px;font-size:14px
 }
-
-.empty{
- text-align:center;
- padding:25px 10px;
- color:var(--muted);
- font-size:13px;
-}
-
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
 .adventure{
  background:linear-gradient(120deg,#e8f1ff,#f4f7ff);
- border-radius:18px;
- padding:17px;
- text-align:center;
- color:#526b8b;
- font-size:13px;
+ border-radius:18px;padding:17px;text-align:center;color:#526b8b;font-size:13px
 }
-
-.adventure .mascot{
- display:block;
- font-size:35px;
- margin-bottom:6px;
-}
-
-.footer{
- text-align:center;
- padding:18px;
- color:var(--muted);
- font-size:11px;
-}
-
-/* MOBILE NAVIGATION */
-
+.mascot{display:block;font-size:35px;margin-bottom:6px}
+.footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
 .mobile-nav{display:none}
 
 @media(max-width:800px){
  .app{padding:14px}
- .grid{
-  display:flex;
-  flex-direction:column;
-  gap:0;
- }
+ .grid{display:flex;flex-direction:column;gap:0}
  .grid>div{width:100%;min-width:0}
  .hero{min-height:160px}
  .hero h1{font-size:23px}
@@ -436,202 +150,62 @@ button{cursor:pointer}
 }
 
 @media(max-width:600px){
-
- body{
-  font-size:14px;
-  padding-bottom:90px;
- }
-
- .app{
-  padding:11px;
-  width:100%;
- }
-
+ body{font-size:14px;padding-bottom:90px}
+ .app{padding:11px;width:100%}
  .topbar{margin-bottom:12px}
-
- .logo{font-size:17px;gap:8px}
-
- .logo-icon{
-  width:39px;
-  height:39px;
- }
-
- .clock{
-  padding:6px 10px;
-  font-size:10px;
- }
-
+ .logo{font-size:16px;gap:8px}
+ .logo-icon{width:39px;height:39px}
+ .clock{padding:6px 10px;font-size:10px}
  .clock strong{font-size:14px}
-
- .hero{
-  padding:18px;
-  min-height:148px;
-  border-radius:20px;
- }
-
+ .hero{padding:18px;min-height:148px;border-radius:20px}
  .hero h1{font-size:21px}
  .hero p{font-size:12px;max-width:190px}
-
- .hero-tag{
-  font-size:10px;
-  margin-top:12px;
- }
-
- .hero-art{
-  height:125px;
-  right:-5px;
- }
-
- .hero-art svg{
-  width:125px;
-  height:125px;
- }
-
+ .hero-tag{font-size:10px;margin-top:12px}
+ .hero-art{height:125px;right:-5px}
+ .hero-art svg{width:125px;height:125px}
  .grid{display:flex;flex-direction:column}
-
- .card{
-  padding:16px;
-  border-radius:19px;
-  margin-bottom:13px;
-  width:100%;
- }
-
- .card-title{
-  font-size:16px;
-  margin-bottom:13px;
- }
-
- .balance-card{
-  padding:19px;
-  border-radius:20px;
-  margin-bottom:12px;
- }
-
+ .card{padding:16px;border-radius:19px;margin-bottom:13px;width:100%}
+ .card-title{font-size:16px;margin-bottom:13px}
+ .balance-card{padding:19px;border-radius:20px;margin-bottom:12px}
  .balance-number{font-size:29px}
-
- .stats{
-  gap:9px;
-  margin-bottom:13px;
- }
-
- .stat{
-  padding:13px 10px;
-  border-radius:16px;
- }
-
+ .stats{gap:9px;margin-bottom:13px}
+ .stat{padding:13px 10px;border-radius:16px}
  .stat-title{font-size:12px}
-
- .stat-num{
-  font-size:clamp(14px,4.3vw,19px);
- }
-
- .chart-area{
-  flex-direction:column;
-  gap:15px;
- }
-
- .donut{
-  width:155px;
-  height:155px;
- }
-
- .donut-inner{
-  width:100px;
-  height:100px;
- }
-
+ .stat-num{font-size:clamp(14px,4.3vw,19px)}
+ .chart-area{flex-direction:column;gap:15px}
+ .donut{width:155px;height:155px}
+ .donut-inner{width:100px;height:100px}
  .legend{width:100%}
-
  .legend-item{font-size:13px}
-
  .form-group label{font-size:13px}
-
- .form-group input,
- .form-group select{
-  height:49px;
-  font-size:16px;
- }
-
- .type-btn{
-  min-height:48px;
-  font-size:14px;
- }
-
- .submit-btn{
-  min-height:52px;
-  font-size:16px;
- }
-
- .transaction{
-  gap:7px;
-  padding:12px 0;
- }
-
- .tx-icon{
-  width:37px;
-  height:37px;
-  font-size:17px;
- }
-
+ .form-group input,.form-group select{height:49px;font-size:16px}
+ .type-btn{min-height:48px;font-size:14px}
+ .submit-btn{min-height:52px;font-size:16px}
+ .transaction{gap:7px;padding:12px 0}
+ .tx-icon{width:37px;height:37px;font-size:17px}
  .tx-name{font-size:13px}
  .tx-date{font-size:10px}
  .tx-amount{font-size:11px}
-
  .delete{font-size:20px}
-
  .mobile-nav{
-  display:flex;
-  position:fixed;
-  left:9px;
-  right:9px;
-  bottom:8px;
-  height:67px;
-  z-index:100;
-  align-items:center;
-  justify-content:space-around;
-  background:#ffffffed;
-  border:1px solid var(--line);
-  border-radius:19px;
-  box-shadow:0 5px 25px #26375020;
-  padding:5px 3px;
-  backdrop-filter:blur(12px);
+  display:flex;position:fixed;left:9px;right:9px;bottom:8px;
+  height:67px;z-index:100;align-items:center;justify-content:space-around;
+  background:#ffffffed;border:1px solid var(--line);border-radius:19px;
+  box-shadow:0 5px 25px #26375020;padding:5px 3px;backdrop-filter:blur(12px)
  }
-
  .mobile-nav button{
-  flex:1;
-  min-width:0;
-  border:0;
-  background:transparent;
-  color:#73849b;
-  font-size:10px;
-  padding:4px 0;
+  flex:1;min-width:0;border:0;background:transparent;
+  color:#73849b;font-size:10px;padding:4px 0
  }
-
- .mobile-nav button span{
-  display:block;
-  font-size:20px;
-  margin-bottom:2px;
- }
-
+ .mobile-nav button span{display:block;font-size:20px;margin-bottom:2px}
  .mobile-nav .add-nav{
-  flex:0 0 48px;
-  width:48px;
-  height:48px;
-  border-radius:50%;
-  background:var(--blue);
-  color:white;
-  font-size:24px;
-  box-shadow:0 4px 12px #4779bd45;
+  flex:0 0 48px;width:48px;height:48px;border-radius:50%;
+  background:var(--blue);color:white;font-size:24px;
+  box-shadow:0 4px 12px #4779bd45
  }
-
- .mobile-nav .add-nav span{
-  font-size:26px;
-  margin:0;
- }
-
+ .mobile-nav .add-nav span{font-size:26px;margin:0}
  .footer{padding-bottom:10px}
 }
-
 @media(max-width:360px){
  .app{padding:9px}
  .balance-number{font-size:25px}
@@ -643,13 +217,11 @@ button{cursor:pointer}
 <body>
 <div class="app">
 
-<!-- HEADER -->
 <header class="topbar">
  <div class="logo">
-  <div class="logo-icon">⚡</div>
-  HERO WALLET
+  <div class="logo-icon">A</div>
+  ANDREW WALLET
  </div>
-
  <div class="clock">
   🇹🇭 เวลาไทย
   <strong id="live-clock">00:00:00</strong>
@@ -657,18 +229,12 @@ button{cursor:pointer}
  </div>
 </header>
 
-<!-- HERO BANNER -->
 <section class="hero">
- <h1>สวัสดี ฮีโร่! 🦸</h1>
+ <h1>สวัสดี Andrew! ⚡</h1>
  <p>บริหารเงินวันนี้ เพื่อเป้าหมายที่ยิ่งใหญ่</p>
-
- <div class="hero-tag">
-  ⚡ วางแผนดี ชีวิตก็ไปได้ไกล
- </div>
-
+ <div class="hero-tag">SMART MONEY • SMART LIFE</div>
  <div class="hero-art">
-  <svg viewBox="0 0 200 200"
-       xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
    <ellipse cx="100" cy="190" rx="70" ry="10" fill="#b6cce8"/>
    <path d="M45 110 L20 175 Q40 190 55 170 L70 125" fill="#5685c8"/>
    <path d="M130 110 L180 155 L160 185 L120 140" fill="#6d9ddc"/>
@@ -691,15 +257,13 @@ button{cursor:pointer}
 
 <div class="grid">
 
-<!-- LEFT COLUMN -->
 <div>
-
  <section class="balance-card" id="balance-section">
   <div class="balance-label">💼 ยอดเงินคงเหลือ</div>
   <div class="balance-number" id="balance">฿0.00</div>
   <div class="balance-foot">
-   <span>บัญชีของฮีโร่</span>
-   <span>⚡ HERO WALLET</span>
+   <span>บัญชีของ Andrew</span>
+   <span>ANDREW WALLET</span>
   </div>
  </section>
 
@@ -708,72 +272,51 @@ button{cursor:pointer}
    <div class="stat-title">📥 รายรับทั้งหมด</div>
    <div class="stat-num green" id="income">฿0.00</div>
   </div>
-
   <div class="stat expense">
    <div class="stat-title">📤 รายจ่ายทั้งหมด</div>
    <div class="stat-num red" id="expense">฿0.00</div>
   </div>
  </div>
 
- <!-- CHART -->
  <section class="card" id="chart-section">
   <div class="card-title">📊 สรุปค่าใช้จ่าย</div>
-
   <div class="chart-area">
    <div class="donut" id="donut">
     <div class="donut-inner">
      <div>
       <strong id="chart-total">฿0</strong>
-      <div style="font-size:11px;color:#8998ad">
-       รายจ่าย
-      </div>
+      <div style="font-size:11px;color:#8998ad">รายจ่าย</div>
      </div>
     </div>
    </div>
-
    <div class="legend" id="legend">
     <div class="empty">ยังไม่มีข้อมูล</div>
    </div>
   </div>
  </section>
 
- <!-- RECENT -->
  <section class="card">
-  <div class="card-title">
-   <span>📝 รายการล่าสุด</span>
-   <span style="font-size:12px;color:#8998ad">5 รายการ</span>
-  </div>
+  <div class="card-title">📝 รายการล่าสุด</div>
   <div id="transactions"></div>
  </section>
-
 </div>
 
-<!-- RIGHT COLUMN -->
 <div>
-
- <!-- ADD TRANSACTION -->
  <section class="card" id="form-section">
   <div class="card-title">➕ เพิ่มรายการ</div>
 
   <div class="type-switch">
    <button type="button" class="type-btn active-income"
-           id="income-btn" onclick="setType('income')">
-    📥 รายรับ
-   </button>
-
+    id="income-btn" onclick="setType('income')">📥 รายรับ</button>
    <button type="button" class="type-btn"
-           id="expense-btn" onclick="setType('expense')">
-    📤 รายจ่าย
-   </button>
+    id="expense-btn" onclick="setType('expense')">📤 รายจ่าย</button>
   </div>
 
   <form id="form">
-
    <div class="form-group">
     <label>💰 จำนวนเงิน (บาท)</label>
-    <input type="number" id="amount"
-           placeholder="0.00" min="0.01"
-           step="0.01" inputmode="decimal" required>
+    <input type="number" id="amount" placeholder="0.00"
+     min="0.01" step="0.01" inputmode="decimal" required>
    </div>
 
    <div class="form-group">
@@ -782,38 +325,21 @@ button{cursor:pointer}
    </div>
 
    <div class="form-group">
-    <label>📅 วันที่ (ประเทศไทย)</label>
-    <input type="date" id="date" required>
-   </div>
-
-   <div class="form-group">
-    <label>🕒 เวลา (ประเทศไทย)</label>
-    <input type="time" id="time" required>
-   </div>
-
-   <div class="form-group">
     <label>✏️ รายละเอียด</label>
-    <input type="text" id="note"
-           placeholder="เช่น เงินเดือน, ค่าอาหาร">
+    <input type="text" id="note" placeholder="เช่น เงินเดือน, ค่าอาหาร">
    </div>
 
-   <button type="submit" class="submit-btn">
-    ⚡ บันทึกรายการ
-   </button>
-
+   <button type="submit" class="submit-btn">⚡ บันทึกรายการ</button>
   </form>
  </section>
 
- <!-- HISTORY -->
  <section class="card" id="history-section">
   <div class="card-title">📋 ประวัติรายการ</div>
-
   <select class="filter" id="filter" onchange="render()">
    <option value="all">แสดงทั้งหมด</option>
    <option value="income">เฉพาะรายรับ</option>
    <option value="expense">เฉพาะรายจ่าย</option>
   </select>
-
   <div id="history"></div>
  </section>
 
@@ -822,50 +348,22 @@ button{cursor:pointer}
   <strong>MISSION: FINANCIAL FREEDOM</strong>
   <div>ทุกการบันทึก คืออีกหนึ่งก้าวของฮีโร่</div>
  </section>
-
 </div>
 </div>
 
-<!-- MOBILE MENU -->
 <nav class="mobile-nav">
-
- <button onclick="goTo('balance-section')">
-  <span>🏠</span>
-  หน้าหลัก
- </button>
-
- <button onclick="goTo('chart-section')">
-  <span>📊</span>
-  สถิติ
- </button>
-
- <button class="add-nav" onclick="goTo('form-section')">
-  <span>＋</span>
- </button>
-
- <button onclick="goTo('balance-section')">
-  <span>💼</span>
-  กระเป๋า
- </button>
-
- <button onclick="goTo('history-section')">
-  <span>📋</span>
-  ประวัติ
- </button>
-
+ <button onclick="goTo('balance-section')"><span>🏠</span>หน้าหลัก</button>
+ <button onclick="goTo('chart-section')"><span>📊</span>สถิติ</button>
+ <button class="add-nav" onclick="goTo('form-section')"><span>＋</span></button>
+ <button onclick="goTo('balance-section')"><span>💼</span>กระเป๋า</button>
+ <button onclick="goTo('history-section')"><span>📋</span>ประวัติ</button>
 </nav>
 
-<div class="footer">
- HERO WALLET • PERSONAL FINANCE • THAILAND UTC+7
-</div>
-
+<div class="footer">ANDREW WALLET • PERSONAL FINANCE • THAILAND UTC+7</div>
 </div>
 
 <script>
-/* ===========================
-   HERO WALLET SYSTEM
-   THAILAND TIME UTC+7
-=========================== */
+/* ANDREW WALLET */
 
 const incomeCategories = [
  'เงินเดือน','งานพิเศษ','ขายของ','โบนัส','อื่นๆ'
@@ -883,20 +381,16 @@ const colors = [
 ];
 
 let type = 'income';
-
 let data = [];
 
 try {
- data = JSON.parse(localStorage.getItem('heroWalletData') || '[]');
- if (!Array.isArray(data)) data = [];
+ data = JSON.parse(localStorage.getItem('andrewWalletData') || '[]');
+ if(!Array.isArray(data)) data = [];
 } catch(e) {
  data = [];
 }
 
-/* THAI DATE AND TIME */
-
-function getThaiDateTime(){
-
+function getThaiDateTime() {
  const parts = new Intl.DateTimeFormat('en-GB',{
   timeZone:'Asia/Bangkok',
   year:'numeric',
@@ -908,99 +402,58 @@ function getThaiDateTime(){
   hourCycle:'h23'
  }).formatToParts(new Date());
 
- const get = key =>
-  parts.find(p=>p.type===key).value;
+ const get = key => parts.find(p=>p.type===key).value;
 
  return {
   date:`${get('year')}-${get('month')}-${get('day')}`,
-  time:`${get('hour')}:${get('minute')}`,
+  time:`${get('hour')}:${get('minute')}:${get('second')}`,
   clock:`${get('hour')}:${get('minute')}:${get('second')}`
  };
 }
 
-/* THAI CLOCK */
-
-function updateClock(){
-
- const thai = getThaiDateTime();
-
- document.getElementById('live-clock').textContent =
-  thai.clock;
-
- document.getElementById('live-date').textContent =
-  dateText(thai.date);
+function dateText(d) {
+ if(!d) return '';
+ const p=d.split('-');
+ if(p.length!==3) return d;
+ return `${p[2]}/${p[1]}/${Number(p[0])+543}`;
 }
 
-/* DEFAULT DATE AND TIME */
-
-function updateThaiFields(){
-
- const thai = getThaiDateTime();
-
- const dateInput = document.getElementById('date');
- const timeInput = document.getElementById('time');
-
- if(!dateInput.dataset.edited){
-  dateInput.value = thai.date;
- }
-
- if(!timeInput.dataset.edited){
-  timeInput.value = thai.time;
- }
-
+function updateClock() {
+ const t=getThaiDateTime();
+ document.getElementById('live-clock').textContent=t.clock;
+ document.getElementById('live-date').textContent=dateText(t.date);
 }
 
-document.getElementById('date').addEventListener('change',function(){
- this.dataset.edited='true';
-});
+updateClock();
+setInterval(updateClock,1000);
 
-document.getElementById('time').addEventListener('change',function(){
- this.dataset.edited='true';
-});
-
-/* LIVE UPDATE */
-
-function updateTimeSystem(){
- updateClock();
- updateThaiFields();
+function save() {
+ localStorage.setItem('andrewWalletData',JSON.stringify(data));
 }
 
-updateTimeSystem();
-setInterval(updateTimeSystem,1000);
-
-/* SAVE DATA */
-
-function save(){
- localStorage.setItem('heroWalletData',JSON.stringify(data));
-}
-
-/* FORMAT MONEY */
-
-function money(n){
+function money(n) {
  return Number(n).toLocaleString('th-TH',{
   minimumFractionDigits:2,
   maximumFractionDigits:2
  });
 }
 
-/* FORMAT DATE TO THAI YEAR */
+function setType(t) {
+ type=t;
 
-function dateText(d){
+ document.getElementById('income-btn').className =
+  'type-btn '+(t==='income'?'active-income':'');
 
- if(!d) return '';
+ document.getElementById('expense-btn').className =
+  'type-btn '+(t==='expense'?'active-expense':'');
 
- const parts = d.split('-');
- if(parts.length!==3) return d;
+ const cats=t==='income'?incomeCategories:expenseCategories;
 
- const year = Number(parts[0])+543;
-
- return `${parts[2]}/${parts[1]}/${year}`;
+ document.getElementById('category').innerHTML =
+  cats.map(c=>`<option value="${c}">${c}</option>`).join('');
 }
 
-/* CATEGORY ICON */
-
-function iconFor(cat){
-
+function iconFor(cat) {
  const icons = {
   'เงินเดือน':'💼',
   'งานพิเศษ':'🛠️',
@@ -1014,34 +467,10 @@ function iconFor(cat){
   'สุขภาพ':'💊',
   'ความบันเทิง':'🎮'
  };
-
- return icons[cat] || '💰';
+ return icons[cat]||'💰';
 }
 
-/* CHANGE TYPE */
-
-function setType(t){
-
- type=t;
-
- document.getElementById('income-btn').className =
-  'type-btn '+(t==='income'?'active-income':'');
-
- document.getElementById('expense-btn').className =
-  'type-btn '+(t==='expense'?'active-expense':'');
-
- const cats = t==='income'
-  ? incomeCategories
-  : expenseCategories;
-
- document.getElementById('category').innerHTML =
-  cats.map(c=>`<option value="${c}">${c}</option>`).join('');
-}
-
-/* SAFE HTML */
-
-function escapeHTML(s){
-
+function escapeHTML(s) {
  return String(s).replace(/[&<>"']/g,m=>({
   '&':'&amp;',
   '<':'&lt;',
@@ -1051,83 +480,46 @@ function escapeHTML(s){
  }[m]));
 }
 
-/* TRANSACTION HTML */
-
-function transactionHTML(x){
-
- const isIn = x.type==='income';
+function transactionHTML(x) {
+ const isIn=x.type==='income';
 
  return `
  <div class="transaction">
-
-  <div class="tx-icon">
-   ${iconFor(x.category)}
-  </div>
-
+  <div class="tx-icon">${iconFor(x.category)}</div>
   <div class="tx-info">
-   <div class="tx-name">
-    ${escapeHTML(x.note || x.category)}
-   </div>
-
+   <div class="tx-name">${escapeHTML(x.note||x.category)}</div>
    <div class="tx-date">
-    ${escapeHTML(x.category)}
-    • ${dateText(x.date)}
-    ${x.time ? ' • '+escapeHTML(x.time)+' น.' : ''}
+    ${escapeHTML(x.category)} • ${dateText(x.date)}
+    • ${escapeHTML(x.time||'')} น.
    </div>
   </div>
-
   <div class="tx-amount ${isIn?'green':'red'}">
    ${isIn?'+':'-'}฿${money(x.amount)}
   </div>
-
-  <button class="delete"
-   aria-label="ลบรายการ"
+  <button class="delete" aria-label="ลบรายการ"
    onclick="removeItem('${x.id}')">×</button>
-
  </div>`;
 }
 
-/* SORT BY THAI DATE AND TIME */
-
-function sortTransactions(list){
-
+function sortTransactions(list) {
  return [...list].sort((a,b)=>{
-
-  const da = `${a.date || ''} ${a.time || ''}`;
-  const db = `${b.date || ''} ${b.time || ''}`;
-
+  const da=`${a.date||''} ${a.time||''}`;
+  const db=`${b.date||''} ${b.time||''}`;
   return db.localeCompare(da);
-
  });
 }
 
-/* RENDER DASHBOARD */
-
-function render(){
-
- const income = data
-  .filter(x=>x.type==='income')
+function render() {
+ const income=data.filter(x=>x.type==='income')
   .reduce((s,x)=>s+Number(x.amount),0);
 
- const expense = data
-  .filter(x=>x.type==='expense')
+ const expense=data.filter(x=>x.type==='expense')
   .reduce((s,x)=>s+Number(x.amount),0);
 
- const balance = income-expense;
-
- document.getElementById('balance').textContent =
-  '฿'+money(balance);
-
- document.getElementById('income').textContent =
-  '฿'+money(income);
-
- document.getElementById('expense').textContent =
-  '฿'+money(expense);
-
- document.getElementById('chart-total').textContent =
-  '฿'+Math.round(expense).toLocaleString('th-TH');
-
- /* CHART DATA */
+ document.getElementById('balance').textContent='฿'+money(income-expense);
+ document.getElementById('income').textContent='฿'+money(income);
+ document.getElementById('expense').textContent='฿'+money(expense);
+ document.getElementById('chart-total').textContent='฿'+Math.round(expense).toLocaleString('th-TH');
 
  const cats={};
 
@@ -1135,179 +527,103 @@ function render(){
   cats[x.category]=(cats[x.category]||0)+Number(x.amount);
  });
 
- const items=Object.entries(cats)
-  .sort((a,b)=>b[1]-a[1]);
-
+ const items=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
  const total=items.reduce((s,x)=>s+x[1],0);
 
- if(items.length && total>0){
-
+ if(items.length && total>0) {
   let start=0;
 
   const parts=items.map((x,i)=>{
-
    const pct=x[1]/total*100;
    const end=start+pct;
-
    const part=`${colors[i%colors.length]} ${start}% ${end}%`;
-
    start=end;
    return part;
-
   });
 
-  document.getElementById('donut').style.background =
+  document.getElementById('donut').style.background=
    `conic-gradient(${parts.join(',')})`;
 
-  document.getElementById('legend').innerHTML =
+  document.getElementById('legend').innerHTML=
    items.map((x,i)=>`
-
     <div class="legend-item">
-
      <span>
-      <i class="dot"
-       style="background:${colors[i%colors.length]}"></i>
+      <i class="dot" style="background:${colors[i%colors.length]}"></i>
       ${escapeHTML(x[0])}
      </span>
-
-     <strong>
-      ${Math.round(x[1]/total*100)}%
-     </strong>
-
+     <strong>${Math.round(x[1]/total*100)}%</strong>
     </div>
-
    `).join('');
 
- }else{
-
-  document.getElementById('donut').style.background =
-   '#edf2f8';
-
-  document.getElementById('legend').innerHTML =
+ } else {
+  document.getElementById('donut').style.background='#edf2f8';
+  document.getElementById('legend').innerHTML=
    '<div class="empty">ยังไม่มีรายจ่าย</div>';
-
  }
-
- /* RECENT TRANSACTIONS */
 
  const sorted=sortTransactions(data);
 
- document.getElementById('transactions').innerHTML =
-  sorted.slice(0,5).map(transactionHTML).join('') ||
+ document.getElementById('transactions').innerHTML=
+  sorted.slice(0,5).map(transactionHTML).join('')||
   '<div class="empty">🌟 เริ่มบันทึกรายการแรกของคุณ</div>';
 
- /* HISTORY FILTER */
-
  const filter=document.getElementById('filter').value;
+ const filtered=sorted.filter(x=>filter==='all'||x.type===filter);
 
- const filtered=sorted.filter(x=>
-  filter==='all'||x.type===filter
- );
-
- document.getElementById('history').innerHTML =
-  filtered.map(transactionHTML).join('') ||
+ document.getElementById('history').innerHTML=
+  filtered.map(transactionHTML).join('')||
   '<div class="empty">ยังไม่มีรายการ</div>';
-
 }
 
-/* ADD TRANSACTION */
+/* SAVE AUTOMATIC THAI DATE AND TIME */
 
-document.getElementById('form').addEventListener('submit',function(e){
-
+document.getElementById('form').addEventListener('submit',function(e) {
  e.preventDefault();
 
  const amount=Number(document.getElementById('amount').value);
 
- if(!Number.isFinite(amount)||amount<=0){
+ if(!Number.isFinite(amount)||amount<=0) {
   alert('กรุณากรอกจำนวนเงินให้ถูกต้อง');
   return;
  }
 
+ // อ่านวันและเวลาประเทศไทย ณ ขณะที่กดบันทึก
  const thai=getThaiDateTime();
-
- const date=document.getElementById('date').value;
- const time=document.getElementById('time').value;
-
- if(!date||!time){
-  alert('กรุณาระบุวันที่และเวลา');
-  return;
- }
 
  const item={
   id:Date.now().toString()+'-'+Math.random().toString(36).slice(2,7),
   type:type,
   amount:amount,
   category:document.getElementById('category').value,
-  date:date,
-  time:time,
-  note:document.getElementById('note').value.trim(),
-  createdAt:new Date().toISOString()
+  date:thai.date,
+  time:thai.time,
+  note:document.getElementById('note').value.trim()
  };
 
  data.push(item);
-
  save();
  render();
 
  this.reset();
-
- document.getElementById('date').dataset.edited='';
- document.getElementById('time').dataset.edited='';
-
- updateThaiFields();
-
  setType(type);
-
 });
 
-/* DELETE TRANSACTION */
-
-function removeItem(id){
-
- if(confirm('ต้องการลบรายการนี้หรือไม่?')){
-
+function removeItem(id) {
+ if(confirm('ต้องการลบรายการนี้หรือไม่?')) {
   data=data.filter(x=>x.id!==id);
-
   save();
   render();
-
  }
-
 }
 
-/* RESET ALL */
-
-function resetData(){
-
- if(confirm('ต้องการลบข้อมูลทั้งหมดหรือไม่?')){
-
-  data=[];
-  save();
-  render();
-
- }
-
-}
-
-/* MOBILE NAVIGATION */
-
-function goTo(id){
-
+function goTo(id) {
  const target=document.getElementById(id);
-
- if(target){
-  target.scrollIntoView({
-   behavior:'smooth',
-   block:'start'
-  });
+ if(target) {
+  target.scrollIntoView({behavior:'smooth',block:'start'});
  }
-
 }
-
-/* START APP */
 
 setType('income');
-updateThaiFields();
 render();
 
 </script>
