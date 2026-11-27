@@ -4,628 +4,511 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eaf2ff">
 <title>ANDREW WALLET</title>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
 :root {
- --blue:#4779bd;
- --blue2:#75a3df;
- --bg:#edf3fb;
- --text:#293b55;
- --muted:#8998ad;
- --green:#62ae8c;
- --red:#e77f89;
- --line:#e8edf5;
+  --primary:#4b83e6;
+  --primary-dark:#3267c7;
+  --bg:#f3f7ff;
+  --card:#ffffff;
+  --text:#253653;
+  --muted:#8997ad;
+  --green:#25a879;
+  --red:#e66d7b;
+  --border:#e9eff8;
+  --shadow:0 8px 24px rgba(54,91,145,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:15px}
 body{
- margin:0;
- background:linear-gradient(140deg,#eaf2ff,#f7f9fc,#e9f4f1);
- color:var(--text);
- font-family:'Kanit',sans-serif;
- font-size:15px;
+  margin:0;
+  font-family:'Kanit',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:95px;
 }
-button,input,select{font-family:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1150px;margin:auto;padding:20px}
-.topbar{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;margin-bottom:18px
+.app{max-width:520px;margin:auto;min-height:100vh}
+header{
+  padding:22px 20px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700}
-.logo-icon{
- width:45px;height:45px;display:grid;place-items:center;
- background:var(--blue);color:white;border-radius:15px;font-size:24px
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  width:43px;height:43px;border-radius:15px;
+  background:linear-gradient(145deg,#76a9ff,#4779df);
+  display:grid;place-items:center;color:white;font-size:23px;
+  box-shadow:0 5px 13px #6f9be655;
 }
-.clock{
- background:white;padding:8px 13px;border-radius:14px;
- font-size:12px;text-align:right;color:var(--blue);
- border:1px solid var(--line)
+.brand-name{font-size:19px;font-weight:700;letter-spacing:.5px}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:-3px}
+.header-icon{
+  width:40px;height:40px;border:0;border-radius:13px;
+  background:white;color:var(--primary);font-size:19px;
 }
-.clock strong{display:block;font-size:16px}
-.hero{
- position:relative;overflow:hidden;
- background:linear-gradient(120deg,#c9e1ff,#e6efff 60%,#d8e9ff);
- border-radius:25px;padding:25px;min-height:185px;margin-bottom:18px
-}
-.hero h1{font-size:28px;margin:0 0 5px;font-weight:600}
-.hero p{margin:0;color:#58749b}
-.hero-tag{
- display:inline-block;margin-top:15px;background:#ffffffa8;
- padding:8px 13px;border-radius:13px;font-size:12px
-}
-.hero-art{position:absolute;right:18px;bottom:0;height:175px}
-.hero-art svg{width:175px;height:175px}
-.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
-.card{
- background:white;border-radius:22px;padding:20px;margin-bottom:18px;
- box-shadow:0 5px 18px #2637500a;border:1px solid #ffffff
-}
-.card-title{
- display:flex;justify-content:space-between;align-items:center;
- margin-bottom:16px;font-size:17px;font-weight:600;gap:8px
-}
+main{padding:4px 18px 25px}
+.page{display:none;animation:fade .2s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.page-heading{margin:10px 2px 18px}
+.page-heading h1{font-size:23px;margin:0;font-weight:600}
+.page-heading p{font-size:13px;color:var(--muted);margin:3px 0 0}
+
 .balance-card{
- background:linear-gradient(135deg,#456a9c,#344e73);
- color:white;border-radius:23px;padding:23px;margin-bottom:15px
+  padding:23px;border-radius:25px;color:white;
+  background:linear-gradient(135deg,#5d96f2,#3972d4);
+  box-shadow:0 12px 25px #4b83e633;
+  position:relative;overflow:hidden;
 }
-.balance-label{color:#d4e2f6;font-size:14px}
-.balance-number{font-size:35px;font-weight:600;margin:5px 0;overflow-wrap:anywhere}
-.balance-foot{display:flex;justify-content:space-between;gap:10px;color:#d4e2f6;font-size:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-.stat{background:#e5f5ef;border-radius:18px;padding:17px;min-width:0}
-.stat.expense{background:#fff0f0}
-.stat-title{font-size:13px;color:#53677e}
-.stat-num{font-size:22px;font-weight:600;margin-top:5px;overflow-wrap:anywhere}
-.green{color:#429775}
-.red{color:#d76c76}
-.chart-area{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:25px}
-.donut{
- width:175px;height:175px;border-radius:50%;background:#edf2f8;
- display:grid;place-items:center;flex-shrink:0
+.balance-card:after{
+  content:"";position:absolute;width:170px;height:170px;
+  border:25px solid #ffffff13;border-radius:50%;
+  right:-45px;top:-65px;
 }
-.donut-inner{
- width:112px;height:112px;border-radius:50%;background:white;
- display:grid;place-items:center;text-align:center
+.balance-label{font-size:13px;color:#e8f1ff}
+.balance-amount{font-size:32px;font-weight:600;margin:5px 0 15px}
+.balance-bottom{display:flex;justify-content:space-between;gap:10px}
+.balance-mini{font-size:12px;color:#eaf2ff}
+.balance-mini strong{display:block;font-size:16px;color:white;margin-top:3px}
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:23px 2px 12px;
 }
-.donut-inner strong{font-size:18px}
-.legend{min-width:140px;flex:1}
-.legend-item{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:12px 0}
-.dot{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:7px}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:14px;margin-bottom:7px}
-.form-group input,.form-group select{
- width:100%;height:48px;padding:10px 13px;border-radius:13px;
- border:1px solid #dce5f1;background:#f8faff;color:var(--text);
- font-size:15px;outline:none
+.section-title h2{font-size:16px;margin:0;font-weight:600}
+.text-btn{border:0;background:none;color:var(--primary);font-size:12px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.stat-card{
+  background:white;border:1px solid var(--border);
+  border-radius:18px;padding:15px;box-shadow:var(--shadow);
 }
-.form-group input:focus,.form-group select:focus{border-color:var(--blue)}
-.type-switch{display:flex;gap:10px;margin-bottom:17px}
+.stat-top{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.stat-icon{
+  width:31px;height:31px;border-radius:11px;
+  display:grid;place-items:center;font-size:16px;
+}
+.income-bg{background:#e6f8f1;color:var(--green)}
+.expense-bg{background:#fff0f1;color:var(--red)}
+.stat-value{font-size:19px;font-weight:600;margin-top:8px}
+.green{color:var(--green)}
+.red{color:var(--red)}
+
+.quick-record{
+  margin-top:18px;padding:17px;border-radius:20px;
+  background:#e9f1ff;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;
+}
+.quick-record h3{font-size:15px;margin:0}
+.quick-record p{font-size:12px;color:#7186a8;margin:3px 0 0}
+.primary-btn{
+  border:0;border-radius:13px;background:var(--primary);
+  color:white;padding:11px 17px;font-size:13px;font-weight:500;
+  box-shadow:0 5px 12px #4b83e633;
+}
+.primary-btn:active{transform:scale(.97)}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:20px;padding:17px;box-shadow:var(--shadow);
+}
+.form-card{padding:18px}
+.form-label{font-size:13px;font-weight:500;display:block;margin:14px 0 7px}
+.form-label:first-child{margin-top:0}
+.input,.select{
+  width:100%;height:47px;border:1px solid var(--border);
+  background:#f9fbff;border-radius:13px;padding:0 13px;
+  outline:none;color:var(--text);font-size:14px;
+}
+.input:focus,.select:focus{border-color:#80a9ef;box-shadow:0 0 0 3px #4b83e615}
+.type-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .type-btn{
- flex:1;min-height:47px;border:1px solid var(--line);
- border-radius:13px;background:#f4f7fc;color:var(--text);font-size:14px
+  height:45px;border:1px solid var(--border);border-radius:13px;
+  background:#f8faff;color:var(--muted);font-size:14px;
 }
-.active-income{background:#e4f5ed;border-color:#7ac1a3;color:#328362}
-.active-expense{background:#fff0f0;border-color:#e98a91;color:#c85e68}
-.submit-btn{
- width:100%;min-height:51px;border:0;border-radius:14px;
- background:linear-gradient(120deg,#4779bd,#6594d2);
- color:white;font-size:16px;font-weight:600
-}
-.transaction{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid var(--line)}
-.transaction:last-child{border-bottom:0}
-.tx-icon{
- width:40px;height:40px;border-radius:13px;background:#eef4fc;
- display:grid;place-items:center;font-size:18px;flex-shrink:0
-}
-.tx-info{flex:1;min-width:0}
-.tx-name{font-size:14px;font-weight:500;overflow-wrap:anywhere}
-.tx-date{color:var(--muted);font-size:11px}
-.tx-amount{text-align:right;font-size:13px;font-weight:600;white-space:nowrap}
-.delete{border:0;background:none;color:#a8b2c1;font-size:21px;padding:5px}
-.filter{
- width:100%;padding:11px;border:1px solid var(--line);
- border-radius:12px;background:#f8faff;margin-bottom:10px;font-size:14px
-}
-.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
-.adventure{
- background:linear-gradient(120deg,#e8f1ff,#f4f7ff);
- border-radius:18px;padding:17px;text-align:center;color:#526b8b;font-size:13px
-}
-.mascot{display:block;font-size:35px;margin-bottom:6px}
-.footer{text-align:center;padding:18px;color:var(--muted);font-size:11px}
-.mobile-nav{display:none}
+.type-btn.selected.income{background:#e7f8f1;color:var(--green);border-color:#b8ead7}
+.type-btn.selected.expense{background:#fff0f1;color:var(--red);border-color:#f6cbd0}
+.amount-wrap{position:relative}
+.amount-wrap .input{height:58px;font-size:22px;font-weight:600;padding-right:55px}
+.baht{position:absolute;right:15px;top:15px;color:var(--muted);font-size:14px}
+.submit-btn{width:100%;height:49px;margin-top:20px;font-size:15px}
+.form-note{text-align:center;color:var(--muted);font-size:11px;margin:12px 0 0}
 
-@media(max-width:800px){
- .app{padding:14px}
- .grid{display:flex;flex-direction:column;gap:0}
- .grid>div{width:100%;min-width:0}
- .hero{min-height:160px}
- .hero h1{font-size:23px}
- .hero-art{height:145px;right:0}
- .hero-art svg{height:145px;width:145px}
+.filter-row{display:flex;gap:8px;margin-bottom:14px}
+.filter-btn{
+  border:1px solid var(--border);background:white;color:var(--muted);
+  padding:8px 14px;border-radius:20px;font-size:12px;
 }
+.filter-btn.active{background:#eaf1ff;border-color:#cbdcff;color:var(--primary)}
+.transaction-list{display:flex;flex-direction:column;gap:10px}
+.transaction{
+  background:white;border:1px solid var(--border);
+  border-radius:16px;padding:13px;display:flex;
+  align-items:center;gap:11px;
+}
+.transaction-icon{
+  width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;font-size:19px;flex-shrink:0;
+}
+.transaction-info{flex:1;min-width:0}
+.transaction-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.transaction-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.transaction-right{text-align:right}
+.transaction-amount{font-size:14px;font-weight:600}
+.delete-btn{border:0;background:none;color:#c0c9d7;font-size:15px;margin-top:2px}
+.empty{
+  text-align:center;color:var(--muted);font-size:13px;
+  padding:35px 10px;background:white;border-radius:18px;
+}
+.wallet-detail{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--border);font-size:13px}
+.wallet-detail:last-child{border:0}
+.wallet-detail span:first-child{color:var(--muted)}
+.mascot{
+  margin:18px auto 0;text-align:center;padding:18px;
+  border-radius:20px;background:#eaf2ff;
+}
+.mascot svg{width:100px;height:100px}
+.mascot h3{font-size:15px;margin:5px 0}
+.mascot p{font-size:12px;color:#8295b3;margin:0}
 
-@media(max-width:600px){
- body{font-size:14px;padding-bottom:90px}
- .app{padding:11px;width:100%}
- .topbar{margin-bottom:12px}
- .logo{font-size:16px;gap:8px}
- .logo-icon{width:39px;height:39px}
- .clock{padding:6px 10px;font-size:10px}
- .clock strong{font-size:14px}
- .hero{padding:18px;min-height:148px;border-radius:20px}
- .hero h1{font-size:21px}
- .hero p{font-size:12px;max-width:190px}
- .hero-tag{font-size:10px;margin-top:12px}
- .hero-art{height:125px;right:-5px}
- .hero-art svg{width:125px;height:125px}
- .grid{display:flex;flex-direction:column}
- .card{padding:16px;border-radius:19px;margin-bottom:13px;width:100%}
- .card-title{font-size:16px;margin-bottom:13px}
- .balance-card{padding:19px;border-radius:20px;margin-bottom:12px}
- .balance-number{font-size:29px}
- .stats{gap:9px;margin-bottom:13px}
- .stat{padding:13px 10px;border-radius:16px}
- .stat-title{font-size:12px}
- .stat-num{font-size:clamp(14px,4.3vw,19px)}
- .chart-area{flex-direction:column;gap:15px}
- .donut{width:155px;height:155px}
- .donut-inner{width:100px;height:100px}
- .legend{width:100%}
- .legend-item{font-size:13px}
- .form-group label{font-size:13px}
- .form-group input,.form-group select{height:49px;font-size:16px}
- .type-btn{min-height:48px;font-size:14px}
- .submit-btn{min-height:52px;font-size:16px}
- .transaction{gap:7px;padding:12px 0}
- .tx-icon{width:37px;height:37px;font-size:17px}
- .tx-name{font-size:13px}
- .tx-date{font-size:10px}
- .tx-amount{font-size:11px}
- .delete{font-size:20px}
- .mobile-nav{
-  display:flex;position:fixed;left:9px;right:9px;bottom:8px;
-  height:67px;z-index:100;align-items:center;justify-content:space-around;
-  background:#ffffffed;border:1px solid var(--line);border-radius:19px;
-  box-shadow:0 5px 25px #26375020;padding:5px 3px;backdrop-filter:blur(12px)
- }
- .mobile-nav button{
-  flex:1;min-width:0;border:0;background:transparent;
-  color:#73849b;font-size:10px;padding:4px 0
- }
- .mobile-nav button span{display:block;font-size:20px;margin-bottom:2px}
- .mobile-nav .add-nav{
-  flex:0 0 48px;width:48px;height:48px;border-radius:50%;
-  background:var(--blue);color:white;font-size:24px;
-  box-shadow:0 4px 12px #4779bd45
- }
- .mobile-nav .add-nav span{font-size:26px;margin:0}
- .footer{padding-bottom:10px}
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:520px;background:#ffffffed;
+  backdrop-filter:blur(14px);border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:9px 8px calc(9px + env(safe-area-inset-bottom));
+  z-index:10;
 }
-@media(max-width:360px){
- .app{padding:9px}
- .balance-number{font-size:25px}
- .hero-art{opacity:.85}
+.nav-btn{
+  border:0;background:none;color:#9aa8bc;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;font-size:10px;padding:3px;
+}
+.nav-icon{font-size:21px;line-height:1.2}
+.nav-btn.active{color:var(--primary);font-weight:600}
+.nav-btn.record-nav .nav-icon{
+  width:43px;height:36px;border-radius:13px;
+  background:var(--primary);color:white;
+  display:grid;place-items:center;font-size:23px;
+  box-shadow:0 5px 12px #4b83e644;
+}
+@media(min-width:600px){
+  body{padding-top:20px}
+  .app{background:var(--bg);border-radius:25px;overflow:hidden}
+  .bottom-nav{bottom:0}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
-
-<header class="topbar">
- <div class="logo">
-  <div class="logo-icon">A</div>
-  ANDREW WALLET
- </div>
- <div class="clock">
-  🇹🇭 เวลาไทย
-  <strong id="live-clock">00:00:00</strong>
-  <span id="live-date">กำลังโหลด...</span>
- </div>
+<header>
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>
+      <div class="brand-name">ANDREW WALLET</div>
+      <div class="brand-sub">YOUR PERSONAL WALLET</div>
+    </div>
+  </div>
+  <button class="header-icon" onclick="showPage('wallet')" aria-label="กระเป๋า">◉</button>
 </header>
 
-<section class="hero">
- <h1>สวัสดี Andrew! ⚡</h1>
- <p>บริหารเงินวันนี้ เพื่อเป้าหมายที่ยิ่งใหญ่</p>
- <div class="hero-tag">SMART MONEY • SMART LIFE</div>
- <div class="hero-art">
-  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-   <ellipse cx="100" cy="190" rx="70" ry="10" fill="#b6cce8"/>
-   <path d="M45 110 L20 175 Q40 190 55 170 L70 125" fill="#5685c8"/>
-   <path d="M130 110 L180 155 L160 185 L120 140" fill="#6d9ddc"/>
-   <ellipse cx="100" cy="145" rx="55" ry="48" fill="#4b78b8"/>
-   <ellipse cx="100" cy="70" rx="58" ry="56" fill="#f1cba8"/>
-   <path d="M45 62 Q40 10 100 13 Q155 10 160 63 L145 45 L132 55 L120 35 L100 45 L75 32 L60 55 Z" fill="#42699e"/>
-   <path d="M45 65 Q100 45 155 65 L145 92 Q100 80 55 92 Z" fill="#42699e"/>
-   <path d="M62 65 L88 65 L85 82 L62 80 Z" fill="white" stroke="#344e73" stroke-width="4"/>
-   <path d="M112 65 L138 65 L138 80 L115 82 Z" fill="white" stroke="#344e73" stroke-width="4"/>
-   <circle cx="100" cy="105" r="8" fill="#e9a77e"/>
-   <path d="M80 120 Q100 135 120 120" stroke="#9b5c4a" stroke-width="4" fill="none" stroke-linecap="round"/>
-   <path d="M75 140 L100 125 L125 140 L100 155 Z" fill="#f3cf83"/>
-   <path d="M90 140 L100 132 L110 140 L100 148 Z" fill="#4779bd"/>
-   <circle cx="35" cy="120" r="20" fill="#f3cf83"/>
-   <circle cx="35" cy="120" r="13" fill="#4779bd"/>
-   <path d="M28 120 L35 110 L42 120 L35 130 Z" fill="white"/>
-  </svg>
- </div>
-</section>
-
-<div class="grid">
-
-<div>
- <section class="balance-card" id="balance-section">
-  <div class="balance-label">💼 ยอดเงินคงเหลือ</div>
-  <div class="balance-number" id="balance">฿0.00</div>
-  <div class="balance-foot">
-   <span>บัญชีของ Andrew</span>
-   <span>ANDREW WALLET</span>
-  </div>
- </section>
-
- <div class="stats">
-  <div class="stat">
-   <div class="stat-title">📥 รายรับทั้งหมด</div>
-   <div class="stat-num green" id="income">฿0.00</div>
-  </div>
-  <div class="stat expense">
-   <div class="stat-title">📤 รายจ่ายทั้งหมด</div>
-   <div class="stat-num red" id="expense">฿0.00</div>
-  </div>
- </div>
-
- <section class="card" id="chart-section">
-  <div class="card-title">📊 สรุปค่าใช้จ่าย</div>
-  <div class="chart-area">
-   <div class="donut" id="donut">
-    <div class="donut-inner">
-     <div>
-      <strong id="chart-total">฿0</strong>
-      <div style="font-size:11px;color:#8998ad">รายจ่าย</div>
-     </div>
+<main>
+  <!-- HOME -->
+  <section class="page active" id="page-home">
+    <div class="page-heading">
+      <h1>สวัสดี 👋</h1>
+      <p>ยินดีต้อนรับสู่กระเป๋าของคุณ</p>
     </div>
-   </div>
-   <div class="legend" id="legend">
-    <div class="empty">ยังไม่มีข้อมูล</div>
-   </div>
-  </div>
- </section>
 
- <section class="card">
-  <div class="card-title">📝 รายการล่าสุด</div>
-  <div id="transactions"></div>
- </section>
-</div>
+    <div class="balance-card">
+      <div class="balance-label">ยอดเงินคงเหลือทั้งหมด</div>
+      <div class="balance-amount" id="homeBalance">฿0.00</div>
+      <div class="balance-bottom">
+        <div class="balance-mini">รายรับทั้งหมด<strong id="homeIncome">฿0.00</strong></div>
+        <div class="balance-mini">รายจ่ายทั้งหมด<strong id="homeExpense">฿0.00</strong></div>
+      </div>
+    </div>
 
-<div>
- <section class="card" id="form-section">
-  <div class="card-title">➕ เพิ่มรายการ</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-icon income-bg">↙</span> รายรับ</div>
+        <div class="stat-value green" id="homeIncomeSmall">฿0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-icon expense-bg">↗</span> รายจ่าย</div>
+        <div class="stat-value red" id="homeExpenseSmall">฿0.00</div>
+      </div>
+    </div>
 
-  <div class="type-switch">
-   <button type="button" class="type-btn active-income"
-    id="income-btn" onclick="setType('income')">📥 รายรับ</button>
-   <button type="button" class="type-btn"
-    id="expense-btn" onclick="setType('expense')">📤 รายจ่าย</button>
-  </div>
+    <div class="quick-record">
+      <div>
+        <h3>บันทึกรายการใหม่</h3>
+        <p>เพิ่มรายรับหรือรายจ่ายของคุณ</p>
+      </div>
+      <button class="primary-btn" onclick="showPage('record')">+ บันทึก</button>
+    </div>
 
-  <form id="form">
-   <div class="form-group">
-    <label>💰 จำนวนเงิน (บาท)</label>
-    <input type="number" id="amount" placeholder="0.00"
-     min="0.01" step="0.01" inputmode="decimal" required>
-   </div>
+    <div class="section-title">
+      <h2>รายการล่าสุด</h2>
+      <button class="text-btn" onclick="showPage('history')">ดูทั้งหมด →</button>
+    </div>
+    <div class="transaction-list" id="homeRecent"></div>
+  </section>
 
-   <div class="form-group">
-    <label>📂 หมวดหมู่</label>
-    <select id="category" required></select>
-   </div>
+  <!-- RECORD -->
+  <section class="page" id="page-record">
+    <div class="page-heading">
+      <h1>บันทึกรายการ</h1>
+      <p>เพิ่มข้อมูลรายรับและรายจ่ายของคุณ</p>
+    </div>
 
-   <div class="form-group">
-    <label>✏️ รายละเอียด</label>
-    <input type="text" id="note" placeholder="เช่น เงินเดือน, ค่าอาหาร">
-   </div>
+    <div class="card form-card">
+      <label class="form-label">ประเภทรายการ</label>
+      <div class="type-switch">
+        <button class="type-btn selected income" id="incomeType" onclick="setType('income')">＋ รายรับ</button>
+        <button class="type-btn" id="expenseType" onclick="setType('expense')">－ รายจ่าย</button>
+      </div>
 
-   <button type="submit" class="submit-btn">⚡ บันทึกรายการ</button>
-  </form>
- </section>
+      <label class="form-label" for="amount">จำนวนเงิน</label>
+      <div class="amount-wrap">
+        <input class="input" id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" inputmode="decimal">
+        <span class="baht">บาท</span>
+      </div>
 
- <section class="card" id="history-section">
-  <div class="card-title">📋 ประวัติรายการ</div>
-  <select class="filter" id="filter" onchange="render()">
-   <option value="all">แสดงทั้งหมด</option>
-   <option value="income">เฉพาะรายรับ</option>
-   <option value="expense">เฉพาะรายจ่าย</option>
-  </select>
-  <div id="history"></div>
- </section>
+      <label class="form-label" for="category">หมวดหมู่</label>
+      <select class="select" id="category"></select>
 
- <section class="adventure">
-  <span class="mascot">🛡️ ⚡</span>
-  <strong>MISSION: FINANCIAL FREEDOM</strong>
-  <div>ทุกการบันทึก คืออีกหนึ่งก้าวของฮีโร่</div>
- </section>
-</div>
-</div>
+      <label class="form-label" for="description">รายละเอียด</label>
+      <input class="input" id="description" type="text" maxlength="80" placeholder="เช่น เงินเดือน, ค่าอาหาร">
 
-<nav class="mobile-nav">
- <button onclick="goTo('balance-section')"><span>🏠</span>หน้าหลัก</button>
- <button onclick="goTo('chart-section')"><span>📊</span>สถิติ</button>
- <button class="add-nav" onclick="goTo('form-section')"><span>＋</span></button>
- <button onclick="goTo('balance-section')"><span>💼</span>กระเป๋า</button>
- <button onclick="goTo('history-section')"><span>📋</span>ประวัติ</button>
+      <button class="primary-btn submit-btn" onclick="saveTransaction()">บันทึกรายการ</button>
+      <p class="form-note">วันที่และเวลาจะถูกบันทึกให้อัตโนมัติเมื่อกดบันทึก</p>
+    </div>
+
+    <div class="mascot">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 8L72 18L89 16L94 32L108 42L101 59L106 76L91 87L86 104L68 102L60 114L48 102L30 104L25 87L10 76L15 59L8 42L26 32L31 16L48 18L60 8Z" fill="#6E9FF0"/>
+        <path d="M60 26L68 40L84 43L73 55L76 72L60 64L44 72L47 55L36 43L52 40L60 26Z" fill="#F5F9FF"/>
+        <path d="M43 79C48 91 72 91 77 79" stroke="#F5F9FF" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="48" cy="58" r="4" fill="#345FAD"/>
+        <circle cx="72" cy="58" r="4" fill="#345FAD"/>
+      </svg>
+      <h3>บันทึกทุกวัน วางแผนได้ดีขึ้น</h3>
+      <p>จัดการเงินของคุณได้ง่าย ๆ ในที่เดียว</p>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="page" id="page-history">
+    <div class="page-heading">
+      <h1>ประวัติรายการ</h1>
+      <p>ตรวจสอบรายการรายรับและรายจ่ายทั้งหมด</p>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter('all',this)">ทั้งหมด</button>
+      <button class="filter-btn" onclick="setFilter('income',this)">รายรับ</button>
+      <button class="filter-btn" onclick="setFilter('expense',this)">รายจ่าย</button>
+    </div>
+    <div class="transaction-list" id="historyList"></div>
+  </section>
+
+  <!-- WALLET -->
+  <section class="page" id="page-wallet">
+    <div class="page-heading">
+      <h1>กระเป๋าของฉัน</h1>
+      <p>ภาพรวมสถานะทางการเงิน</p>
+    </div>
+    <div class="balance-card">
+      <div class="balance-label">ยอดเงินคงเหลือ</div>
+      <div class="balance-amount" id="walletBalance">฿0.00</div>
+      <div class="balance-label">ยอดรวมจากรายการที่บันทึกไว้</div>
+    </div>
+    <div class="section-title"><h2>สรุปการเงิน</h2></div>
+    <div class="card">
+      <div class="wallet-detail"><span>รายรับทั้งหมด</span><strong class="green" id="walletIncome">฿0.00</strong></div>
+      <div class="wallet-detail"><span>รายจ่ายทั้งหมด</span><strong class="red" id="walletExpense">฿0.00</strong></div>
+      <div class="wallet-detail"><span>จำนวนรายการ</span><strong id="walletCount">0 รายการ</strong></div>
+    </div>
+    <div class="section-title"><h2>เกี่ยวกับแอปพลิเคชัน</h2></div>
+    <div class="card">
+      <div class="wallet-detail"><span>ชื่อแอป</span><strong>ANDREW WALLET</strong></div>
+      <div class="wallet-detail"><span>เวอร์ชัน</span><strong>1.0</strong></div>
+      <div class="wallet-detail"><span>การจัดเก็บข้อมูล</span><strong>ในอุปกรณ์นี้</strong></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')">
+    <span class="nav-icon">⌂</span><span>หน้าแรก</span>
+  </button>
+  <button class="nav-btn record-nav" data-page="record" onclick="showPage('record')">
+    <span class="nav-icon">＋</span><span>บันทึก</span>
+  </button>
+  <button class="nav-btn" data-page="history" onclick="showPage('history')">
+    <span class="nav-icon">▤</span><span>รายการ</span>
+  </button>
+  <button class="nav-btn" data-page="wallet" onclick="showPage('wallet')">
+    <span class="nav-icon">◉</span><span>กระเป๋า</span>
+  </button>
 </nav>
-
-<div class="footer">ANDREW WALLET • PERSONAL FINANCE • THAILAND UTC+7</div>
 </div>
 
 <script>
-/* ANDREW WALLET */
+const STORAGE_KEY = 'andrewWalletData';
+let transactions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let currentType = 'income';
+let currentFilter = 'all';
 
-const incomeCategories = [
- 'เงินเดือน','งานพิเศษ','ขายของ','โบนัส','อื่นๆ'
-];
+const categories = {
+  income: ['เงินเดือน','รายได้เสริม','ค้าขาย','โบนัส','ของขวัญ','อื่น ๆ'],
+  expense: ['อาหาร','เดินทาง','ชอปปิง','ที่พัก','บิล/ค่าน้ำค่าไฟ','สุขภาพ','การศึกษา','อื่น ๆ']
+};
 
-const expenseCategories = [
- 'อาหาร','เดินทาง','ช้อปปิ้ง',
- 'บิล/ค่าน้ำค่าไฟ','สุขภาพ',
- 'ความบันเทิง','อื่นๆ'
-];
-
-const colors = [
- '#6b9fe1','#f1a35f','#7ac1a3',
- '#f3cb86','#a5a1df','#e98a91','#93b8cb'
-];
-
-let type = 'income';
-let data = [];
-
-try {
- data = JSON.parse(localStorage.getItem('andrewWalletData') || '[]');
- if(!Array.isArray(data)) data = [];
-} catch(e) {
- data = [];
-}
-
-function getThaiDateTime() {
- const parts = new Intl.DateTimeFormat('en-GB',{
-  timeZone:'Asia/Bangkok',
-  year:'numeric',
-  month:'2-digit',
-  day:'2-digit',
-  hour:'2-digit',
-  minute:'2-digit',
-  second:'2-digit',
-  hourCycle:'h23'
- }).formatToParts(new Date());
-
- const get = key => parts.find(p=>p.type===key).value;
-
- return {
-  date:`${get('year')}-${get('month')}-${get('day')}`,
-  time:`${get('hour')}:${get('minute')}:${get('second')}`,
-  clock:`${get('hour')}:${get('minute')}:${get('second')}`
- };
-}
-
-function dateText(d) {
- if(!d) return '';
- const p=d.split('-');
- if(p.length!==3) return d;
- return `${p[2]}/${p[1]}/${Number(p[0])+543}`;
-}
-
-function updateClock() {
- const t=getThaiDateTime();
- document.getElementById('live-clock').textContent=t.clock;
- document.getElementById('live-date').textContent=dateText(t.date);
-}
-
-updateClock();
-setInterval(updateClock,1000);
-
-function save() {
- localStorage.setItem('andrewWalletData',JSON.stringify(data));
-}
-
-function money(n) {
- return Number(n).toLocaleString('th-TH',{
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
- });
-}
-
-function setType(t) {
- type=t;
-
- document.getElementById('income-btn').className =
-  'type-btn '+(t==='income'?'active-income':'');
-
- document.getElementById('expense-btn').className =
-  'type-btn '+(t==='expense'?'active-expense':'');
-
- const cats=t==='income'?incomeCategories:expenseCategories;
-
- document.getElementById('category').innerHTML =
-  cats.map(c=>`<option value="${c}">${c}</option>`).join('');
-}
-
-function iconFor(cat) {
- const icons = {
-  'เงินเดือน':'💼',
-  'งานพิเศษ':'🛠️',
-  'ขายของ':'🛍️',
-  'โบนัส':'🎁',
-  'อื่นๆ':'✨',
-  'อาหาร':'🍜',
-  'เดินทาง':'🚗',
-  'ช้อปปิ้ง':'🛒',
-  'บิล/ค่าน้ำค่าไฟ':'💡',
-  'สุขภาพ':'💊',
-  'ความบันเทิง':'🎮'
- };
- return icons[cat]||'💰';
-}
-
-function escapeHTML(s) {
- return String(s).replace(/[&<>"']/g,m=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#039;'
- }[m]));
-}
-
-function transactionHTML(x) {
- const isIn=x.type==='income';
-
- return `
- <div class="transaction">
-  <div class="tx-icon">${iconFor(x.category)}</div>
-  <div class="tx-info">
-   <div class="tx-name">${escapeHTML(x.note||x.category)}</div>
-   <div class="tx-date">
-    ${escapeHTML(x.category)} • ${dateText(x.date)}
-    • ${escapeHTML(x.time||'')} น.
-   </div>
-  </div>
-  <div class="tx-amount ${isIn?'green':'red'}">
-   ${isIn?'+':'-'}฿${money(x.amount)}
-  </div>
-  <button class="delete" aria-label="ลบรายการ"
-   onclick="removeItem('${x.id}')">×</button>
- </div>`;
-}
-
-function sortTransactions(list) {
- return [...list].sort((a,b)=>{
-  const da=`${a.date||''} ${a.time||''}`;
-  const db=`${b.date||''} ${b.time||''}`;
-  return db.localeCompare(da);
- });
-}
-
-function render() {
- const income=data.filter(x=>x.type==='income')
-  .reduce((s,x)=>s+Number(x.amount),0);
-
- const expense=data.filter(x=>x.type==='expense')
-  .reduce((s,x)=>s+Number(x.amount),0);
-
- document.getElementById('balance').textContent='฿'+money(income-expense);
- document.getElementById('income').textContent='฿'+money(income);
- document.getElementById('expense').textContent='฿'+money(expense);
- document.getElementById('chart-total').textContent='฿'+Math.round(expense).toLocaleString('th-TH');
-
- const cats={};
-
- data.filter(x=>x.type==='expense').forEach(x=>{
-  cats[x.category]=(cats[x.category]||0)+Number(x.amount);
- });
-
- const items=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
- const total=items.reduce((s,x)=>s+x[1],0);
-
- if(items.length && total>0) {
-  let start=0;
-
-  const parts=items.map((x,i)=>{
-   const pct=x[1]/total*100;
-   const end=start+pct;
-   const part=`${colors[i%colors.length]} ${start}% ${end}%`;
-   start=end;
-   return part;
+function money(value){
+  return Number(value || 0).toLocaleString('th-TH',{
+    minimumFractionDigits:2,maximumFractionDigits:2
   });
-
-  document.getElementById('donut').style.background=
-   `conic-gradient(${parts.join(',')})`;
-
-  document.getElementById('legend').innerHTML=
-   items.map((x,i)=>`
-    <div class="legend-item">
-     <span>
-      <i class="dot" style="background:${colors[i%colors.length]}"></i>
-      ${escapeHTML(x[0])}
-     </span>
-     <strong>${Math.round(x[1]/total*100)}%</strong>
-    </div>
-   `).join('');
-
- } else {
-  document.getElementById('donut').style.background='#edf2f8';
-  document.getElementById('legend').innerHTML=
-   '<div class="empty">ยังไม่มีรายจ่าย</div>';
- }
-
- const sorted=sortTransactions(data);
-
- document.getElementById('transactions').innerHTML=
-  sorted.slice(0,5).map(transactionHTML).join('')||
-  '<div class="empty">🌟 เริ่มบันทึกรายการแรกของคุณ</div>';
-
- const filter=document.getElementById('filter').value;
- const filtered=sorted.filter(x=>filter==='all'||x.type===filter);
-
- document.getElementById('history').innerHTML=
-  filtered.map(transactionHTML).join('')||
-  '<div class="empty">ยังไม่มีรายการ</div>';
 }
-
-/* SAVE AUTOMATIC THAI DATE AND TIME */
-
-document.getElementById('form').addEventListener('submit',function(e) {
- e.preventDefault();
-
- const amount=Number(document.getElementById('amount').value);
-
- if(!Number.isFinite(amount)||amount<=0) {
-  alert('กรุณากรอกจำนวนเงินให้ถูกต้อง');
-  return;
- }
-
- // อ่านวันและเวลาประเทศไทย ณ ขณะที่กดบันทึก
- const thai=getThaiDateTime();
-
- const item={
-  id:Date.now().toString()+'-'+Math.random().toString(36).slice(2,7),
-  type:type,
-  amount:amount,
-  category:document.getElementById('category').value,
-  date:thai.date,
-  time:thai.time,
-  note:document.getElementById('note').value.trim()
- };
-
- data.push(item);
- save();
- render();
-
- this.reset();
- setType(type);
-});
-
-function removeItem(id) {
- if(confirm('ต้องการลบรายการนี้หรือไม่?')) {
-  data=data.filter(x=>x.id!==id);
-  save();
+function formatDate(date,time){
+  if(!date) return '';
+  const [y,m,d] = date.split('-');
+  return `${d}/${m}/${Number(y)+543} ${time || ''}`;
+}
+function getThaiDateTime(){
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-CA',{
+    timeZone:'Asia/Bangkok',
+    year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(now);
+  const get = type => parts.find(p=>p.type===type).value;
+  const date = `${get('year')}-${get('month')}-${get('day')}`;
+  const time = new Intl.DateTimeFormat('en-GB',{
+    timeZone:'Asia/Bangkok',
+    hour:'2-digit',minute:'2-digit',second:'2-digit',
+    hourCycle:'h23'
+  }).format(now);
+  return {date,time};
+}
+function saveData(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(transactions));
+}
+function totals(){
+  const income = transactions.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount),0);
+  const expense = transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);
+  return {income,expense,balance:income-expense};
+}
+function showPage(page){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(el=>{
+    el.classList.toggle('active',el.dataset.page===page);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
   render();
- }
 }
-
-function goTo(id) {
- const target=document.getElementById(id);
- if(target) {
-  target.scrollIntoView({behavior:'smooth',block:'start'});
- }
+function setType(type){
+  currentType=type;
+  document.getElementById('incomeType').className='type-btn'+(type==='income'?' selected income':'');
+  document.getElementById('expenseType').className='type-btn'+(type==='expense'?' selected expense':'');
+  populateCategories();
 }
+function populateCategories(){
+  const select=document.getElementById('category');
+  select.innerHTML=categories[currentType].map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+function saveTransaction(){
+  const amount=Number(document.getElementById('amount').value);
+  const category=document.getElementById('category').value;
+  const description=document.getElementById('description').value.trim();
 
-setType('income');
+  if(!amount || amount<=0){
+    alert('กรุณากรอกจำนวนเงินให้ถูกต้อง');
+    document.getElementById('amount').focus();
+    return;
+  }
+  const {date,time}=getThaiDateTime();
+
+  transactions.unshift({
+    id:Date.now(),
+    type:currentType,
+    amount,
+    category,
+    description:description || category,
+    date,
+    time
+  });
+  saveData();
+
+  document.getElementById('amount').value='';
+  document.getElementById('description').value='';
+  alert('บันทึกรายการเรียบร้อยแล้ว');
+  showPage('home');
+}
+function transactionHTML(t){
+  const isIncome=t.type==='income';
+  const icon=isIncome?'↙':'↗';
+  const bg=isIncome?'income-bg':'expense-bg';
+  const sign=isIncome?'+':'−';
+  return `
+  <div class="transaction">
+    <div class="transaction-icon ${bg}">${icon}</div>
+    <div class="transaction-info">
+      <div class="transaction-name">${escapeHTML(t.description || t.category)}</div>
+      <div class="transaction-meta">${escapeHTML(t.category)} · ${formatDate(t.date,t.time)}</div>
+    </div>
+    <div class="transaction-right">
+      <div class="transaction-amount ${isIncome?'green':'red'}">${sign}฿${money(t.amount)}</div>
+      <button class="delete-btn" onclick="deleteTransaction(${t.id})" aria-label="ลบรายการ">ลบ</button>
+    </div>
+  </div>`;
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+function deleteTransaction(id){
+  if(!confirm('ต้องการลบรายการนี้ใช่หรือไม่?')) return;
+  transactions=transactions.filter(t=>t.id!==id);
+  saveData();
+  render();
+}
+function setFilter(filter,button){
+  currentFilter=filter;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  renderHistory();
+}
+function renderHistory(){
+  const list=document.getElementById('historyList');
+  const filtered=transactions.filter(t=>currentFilter==='all'||t.type===currentFilter);
+  list.innerHTML=filtered.length?filtered.map(transactionHTML).join():
+    '<div class="empty">ยังไม่มีรายการในหมวดนี้</div>';
+}
+function render(){
+  const {income,expense,balance}=totals();
+  document.getElementById('homeBalance').textContent='฿'+money(balance);
+  document.getElementById('homeIncome').textContent='฿'+money(income);
+  document.getElementById('homeExpense').textContent='฿'+money(expense);
+  document.getElementById('homeIncomeSmall').textContent='฿'+money(income);
+  document.getElementById('homeExpenseSmall').textContent='฿'+money(expense);
+
+  document.getElementById('walletBalance').textContent='฿'+money(balance);
+  document.getElementById('walletIncome').textContent='฿'+money(income);
+  document.getElementById('walletExpense').textContent='฿'+money(expense);
+  document.getElementById('walletCount').textContent=transactions.length+' รายการ';
+
+  const recent=transactions.slice(0,3);
+  document.getElementById('homeRecent').innerHTML=recent.length?
+    recent.map(transactionHTML).join():
+    '<div class="empty">ยังไม่มีรายการ<br>กดปุ่ม “บันทึก” เพื่อเริ่มต้น</div>';
+
+  renderHistory();
+}
+populateCategories();
 render();
-
 </script>
 </body>
 </html>
