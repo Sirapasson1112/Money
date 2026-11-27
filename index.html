@@ -7,12 +7,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #EEF2F6;
-      --hero-bg: #0B192C;
-      --text-main: #0F172A;
+      --bg-page: #F4F8FC;
+      --text-main: #102A43;
     }
 
     * {
@@ -30,46 +29,20 @@
     }
 
     .font-num {
-      font-family: 'Chakra Petch', 'Prompt', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
       font-variant-numeric: tabular-nums;
     }
 
-    .armor-card {
-      clip-path: polygon(
-        14px 0%, calc(100% - 14px) 0%,
-        100% 14px, 100% calc(100% - 14px),
-        calc(100% - 14px) 100%, 14px 100%,
-        0% calc(100% - 14px), 0% 14px
-      );
+    .ocean-gradient {
+      background: linear-gradient(135deg, #1E4E79 0%, #2B6CB0 55%, #3B82C4 100%);
     }
 
-    .armor-btn {
-      clip-path: polygon(
-        10px 0%, calc(100% - 10px) 0%,
-        100% 10px, 100% calc(100% - 10px),
-        calc(100% - 10px) 100%, 10px 100%,
-        0% calc(100% - 10px), 0% 10px
-      );
+    .soft-shadow {
+      box-shadow: 0 8px 24px -6px rgba(30, 78, 121, 0.08), 0 2px 6px -1px rgba(30, 78, 121, 0.04);
     }
 
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes spinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    .arc-spin-slow {
-      transform-origin: 100px 100px;
-      animation: spinSlow 24s linear infinite;
-    }
-
-    .arc-spin-rev {
-      transform-origin: 100px 100px;
-      animation: spinReverse 16s linear infinite;
+    .hero-shadow {
+      box-shadow: 0 14px 30px -8px rgba(30, 78, 121, 0.32);
     }
 
     input[type="number"]::-webkit-inner-spin-button,
@@ -80,187 +53,169 @@
     input[type="number"] {
       -moz-appearance: textfield;
     }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
   </style>
 </head>
 <body class="min-h-screen pb-24">
 
-  <div class="max-w-md mx-auto px-3.5 pt-3 space-y-3.5">
+  <div class="max-w-md mx-auto px-4 pt-3.5 space-y-4">
 
     <!-- แถบด้านบน: ชื่อแอป & นาฬิกาเวลาประเทศไทย -->
-    <header class="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-sm shrink-0">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polygon points="12 3 21 19 3 19" stroke-linejoin="round" />
-            <circle cx="12" cy="14" r="2.2" fill="currentColor" />
+    <header class="bg-white/95 backdrop-blur border border-[#DCE8F5] rounded-3xl px-4 py-3 soft-shadow flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-[#E6F1FC] border border-[#C6DFF7] flex items-center justify-center text-[#1E4E79] shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <path d="M16 12h2" />
+            <path d="M2 10h20" />
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-bold text-slate-900 leading-tight">เป๋าตังค์จด</h1>
-          <div class="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+          <h1 class="text-base font-bold text-[#102A43] leading-tight">เป๋าตังค์จด</h1>
+          <div class="flex items-center gap-1.5 text-xs font-medium text-[#2B6CB0]">
+            <span class="w-2 h-2 rounded-full bg-[#38B2AC] inline-block"></span>
             <span>เวลาประเทศไทย</span>
           </div>
         </div>
       </div>
 
       <div class="text-right">
-        <div id="thai-clock" class="font-num text-xl font-bold text-slate-900 leading-none tracking-wide">00:00:00</div>
-        <div id="thai-date" class="text-xs font-medium text-slate-600 mt-1">กำลังโหลดวันที่...</div>
+        <div id="thai-clock" class="font-num text-lg font-bold text-[#102A43] leading-none">00:00:00</div>
+        <div id="thai-date" class="text-xs font-medium text-[#486581] mt-1">กำลังโหลดวันที่...</div>
       </div>
     </header>
 
     <!-- ==================== หน้า 1: จดบันทึก ==================== -->
-    <main id="page-record" class="space-y-3.5">
-      <!-- การ์ดหลัก: เงินคงเหลือ & ฮีโร่ -->
-      <section class="relative bg-[#0B192C] text-white armor-card p-5 shadow-md overflow-hidden">
-        <div class="pointer-events-none absolute -right-8 -top-8 w-52 h-52 opacity-25">
-          <svg viewBox="0 0 200 200" class="w-full h-full">
-            <circle id="arc-outer-ring" cx="100" cy="100" r="88" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="18 8" class="arc-spin-slow" />
-            <circle id="arc-mid-ring" cx="100" cy="100" r="66" fill="none" stroke="#38BDF8" stroke-width="5" stroke-dasharray="28 12" class="arc-spin-rev" />
-            <polygon id="arc-tri" points="100,45 148,132 52,132" fill="none" stroke="#38BDF8" stroke-width="3.5" />
-            <circle id="arc-core" cx="100" cy="103" r="18" fill="#38BDF8" />
-          </svg>
-        </div>
+    <main id="page-record" class="space-y-4">
+      <!-- การ์ดหลัก: เงินคงเหลือโทนน้ำเงินนุ่มลึก -->
+      <section class="relative ocean-gradient text-white rounded-3xl p-5 hero-shadow overflow-hidden">
+        <!-- ลวดลายคลื่นวงกลมนุ่มนวลด้านหลัง -->
+        <svg class="pointer-events-none absolute -right-10 -bottom-12 w-56 h-56 opacity-15" viewBox="0 0 200 200" fill="none">
+          <circle cx="120" cy="120" r="95" stroke="#FFFFFF" stroke-width="18" />
+          <circle cx="120" cy="120" r="60" stroke="#BAE6FD" stroke-width="12" />
+          <circle cx="120" cy="120" r="26" fill="#FFFFFF" />
+        </svg>
 
-        <div class="relative z-10 flex items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <button type="button" onclick="setHero('ironman')" id="hero-ironman" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1">
-              <span>🦾</span><span>ไอรอนแมน</span>
-            </button>
-            <button type="button" onclick="setHero('captain')" id="hero-captain" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1">
-              <span>🛡️</span><span>กัปตัน</span>
-            </button>
-            <button type="button" onclick="setHero('thor')" id="hero-thor" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1">
-              <span>⚡</span><span>ธอร์</span>
-            </button>
-            <button type="button" onclick="setHero('panther')" id="hero-panther" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1">
-              <span>🐾</span><span>แพนเธอร์</span>
-            </button>
+        <div class="relative z-10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-medium text-[#E0F2FE]">เงินคงเหลือสุทธิ</span>
+            <span id="status-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-[#E0F2FE] border border-white/20">
+              การเงินคล่องตัว
+            </span>
           </div>
 
-          <button type="button" onclick="toggleHideBalance()" class="shrink-0 bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition">
+          <button type="button" onclick="toggleHideBalance()" class="shrink-0 bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1.5 transition">
             <span id="eye-icon">👁️</span>
             <span id="eye-text">ซ่อนยอด</span>
           </button>
         </div>
 
-        <div class="relative z-10 my-2">
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-medium text-slate-200">เงินคงเหลือสุทธิ</span>
-            <span id="energy-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-200 border border-sky-400/40">
-              การเงินคล่องตัว
-            </span>
-          </div>
-          <div id="balance-display" class="font-num text-4xl font-bold text-white tracking-tight mt-1">
-            ฿0.00
-          </div>
+        <div id="balance-display" class="relative z-10 font-num text-4xl font-extrabold text-white tracking-tight mt-2 mb-4">
+          ฿0.00
         </div>
 
-        <div class="relative z-10 grid grid-cols-2 gap-2.5 mt-4">
-          <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
-            <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+        <div class="relative z-10 grid grid-cols-2 gap-3">
+          <div class="bg-white/12 backdrop-blur-xs border border-white/15 rounded-2xl px-3.5 py-2.5">
+            <div class="flex items-center gap-1.5 text-xs font-medium text-[#A7F3D0]">
               <span>▲</span>
               <span>รายรับรวม</span>
             </div>
-            <div id="income-display" class="font-num text-xl font-bold text-white mt-0.5">฿0</div>
+            <div id="income-display" class="font-num text-lg font-bold text-white mt-0.5">฿0</div>
           </div>
 
-          <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
-            <div class="flex items-center gap-1.5 text-xs font-semibold text-rose-300">
+          <div class="bg-white/12 backdrop-blur-xs border border-white/15 rounded-2xl px-3.5 py-2.5">
+            <div class="flex items-center gap-1.5 text-xs font-medium text-[#FED7AA]">
               <span>▼</span>
               <span>รายจ่ายรวม</span>
             </div>
-            <div id="expense-display" class="font-num text-xl font-bold text-white mt-0.5">฿0</div>
+            <div id="expense-display" class="font-num text-lg font-bold text-white mt-0.5">฿0</div>
           </div>
         </div>
       </section>
 
       <!-- กล่องจดรายการใหม่ -->
-      <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3.5">
+      <section class="bg-white border border-[#DCE8F5] rounded-3xl p-4.5 p-5 soft-shadow space-y-4">
         <div class="flex items-center justify-between">
-          <h2 id="form-title" class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-2 h-5 bg-red-600 rounded-sm inline-block"></span>
+          <h2 id="form-title" class="text-base font-bold text-[#102A43] flex items-center gap-2">
+            <span class="w-2 h-5 bg-[#2B6CB0] rounded-full inline-block"></span>
             <span>จดรายการใหม่</span>
           </h2>
 
-          <button type="button" onclick="toggleCustomTime()" class="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+          <button type="button" onclick="toggleCustomTime()" class="text-xs font-semibold text-[#1E4E79] bg-[#EBF4FC] hover:bg-[#DCEBFA] px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
             <span>🕒</span>
             <span id="time-toggle-label">เวลาตอนนี้</span>
           </button>
         </div>
 
-        <div id="custom-time-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+        <!-- ช่องแก้เวลาไทยย้อนหลัง (พับเก็บได้) -->
+        <div id="custom-time-box" class="hidden bg-[#F4F8FC] border border-[#D4E4F4] rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">เลือกวันที่และเวลาไทย</span>
-            <button type="button" onclick="resetToNowThai()" class="text-xs font-bold text-blue-700 hover:underline">
+            <span class="text-xs font-semibold text-[#334E68]">เลือกวันที่และเวลาไทย</span>
+            <button type="button" onclick="resetToNowThai()" class="text-xs font-bold text-[#2B6CB0] hover:underline">
               ตั้งเป็นเวลาตอนนี้
             </button>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <input type="date" id="input-date" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-900" />
-            <input type="time" id="input-time" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-900" />
+            <input type="date" id="input-date" class="w-full bg-white border border-[#C6DFF7] rounded-xl px-3 py-2 text-sm font-medium text-[#102A43] outline-none focus:border-[#2B6CB0]" />
+            <input type="time" id="input-time" class="w-full bg-white border border-[#C6DFF7] rounded-xl px-3 py-2 text-sm font-medium text-[#102A43] outline-none focus:border-[#2B6CB0]" />
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-xl">
-          <button type="button" id="type-expense" onclick="setTxType('expense')" class="py-2.5 rounded-lg text-base font-bold transition flex items-center justify-center gap-1.5 bg-red-600 text-white shadow-sm">
+        <!-- ปุ่มสลับ จ่ายออก / รับเข้า -->
+        <div class="grid grid-cols-2 gap-2 bg-[#EEF5FC] p-1.5 rounded-2xl">
+          <button type="button" id="type-expense" onclick="setTxType('expense')" class="py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5 bg-[#E05A47] text-white shadow-xs">
             <span>➖</span>
             <span>จ่ายออก</span>
           </button>
-          <button type="button" id="type-income" onclick="setTxType('income')" class="py-2.5 rounded-lg text-base font-bold transition flex items-center justify-center gap-1.5 text-slate-700 hover:bg-white/60">
+          <button type="button" id="type-income" onclick="setTxType('income')" class="py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5 text-[#486581] hover:bg-white/70">
             <span>➕</span>
             <span>รับเข้า</span>
           </button>
         </div>
 
-        <div class="bg-slate-50 border-2 border-slate-300 focus-within:border-slate-900 rounded-2xl px-4 py-3 flex items-center justify-between transition">
-          <span class="text-2xl font-bold text-slate-500">฿</span>
+        <!-- ช่องกรอกจำนวนเงินขนาดใหญ่ -->
+        <div class="bg-[#F7FAFD] border-2 border-[#D4E4F4] focus-within:border-[#2B6CB0] rounded-2xl px-4 py-3 flex items-center justify-between transition">
+          <span class="text-2xl font-bold text-[#627D98]">฿</span>
           <input
             type="number"
             inputmode="decimal"
             step="any"
             id="input-amount"
             placeholder="0"
-            class="font-num w-full text-right text-4xl font-bold text-slate-900 bg-transparent outline-none"
+            class="font-num w-full text-right text-4xl font-extrabold text-[#102A43] bg-transparent outline-none"
           />
         </div>
 
+        <!-- ปุ่มบวกเงินลัด -->
         <div class="grid grid-cols-5 gap-1.5">
-          <button type="button" onclick="addQuickAmount(50)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-sm font-bold text-slate-800 transition">+50</button>
-          <button type="button" onclick="addQuickAmount(100)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-sm font-bold text-slate-800 transition">+100</button>
-          <button type="button" onclick="addQuickAmount(500)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-sm font-bold text-slate-800 transition">+500</button>
-          <button type="button" onclick="addQuickAmount(1000)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-sm font-bold text-slate-800 transition">+1,000</button>
-          <button type="button" onclick="clearAmount()" class="py-2 rounded-xl bg-amber-100 hover:bg-amber-200 active:scale-95 text-sm font-bold text-amber-900 transition">ล้าง</button>
+          <button type="button" onclick="addQuickAmount(50)" class="py-2 rounded-xl bg-[#EEF5FC] hover:bg-[#DCEBFA] active:scale-95 text-xs font-bold text-[#1E4E79] transition">+50</button>
+          <button type="button" onclick="addQuickAmount(100)" class="py-2 rounded-xl bg-[#EEF5FC] hover:bg-[#DCEBFA] active:scale-95 text-xs font-bold text-[#1E4E79] transition">+100</button>
+          <button type="button" onclick="addQuickAmount(500)" class="py-2 rounded-xl bg-[#EEF5FC] hover:bg-[#DCEBFA] active:scale-95 text-xs font-bold text-[#1E4E79] transition">+500</button>
+          <button type="button" onclick="addQuickAmount(1000)" class="py-2 rounded-xl bg-[#EEF5FC] hover:bg-[#DCEBFA] active:scale-95 text-xs font-bold text-[#1E4E79] transition">+1,000</button>
+          <button type="button" onclick="clearAmount()" class="py-2 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] active:scale-95 text-xs font-bold text-[#475569] transition">ล้าง</button>
         </div>
 
+        <!-- หมวดหมู่ 6 หมวด -->
         <div>
-          <div class="text-xs font-bold text-slate-600 mb-2">เลือกหมวดหมู่</div>
+          <div class="text-xs font-semibold text-[#486581] mb-2">เลือกหมวดหมู่</div>
           <div id="category-grid" class="grid grid-cols-3 gap-2"></div>
         </div>
 
+        <!-- ช่องบันทึกช่วยจำ -->
         <div>
           <input
             type="text"
             id="input-note"
             placeholder="จดรายละเอียดเพิ่ม เช่น ข้าวมันไก่, ค่าน้ำมัน (ไม่ใส่ก็ได้)"
-            class="w-full bg-slate-50 border border-slate-300 focus:border-slate-900 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none"
+            class="w-full bg-[#F7FAFD] border border-[#D4E4F4] focus:border-[#2B6CB0] rounded-2xl px-3.5 py-2.5 text-sm text-[#102A43] placeholder-[#829AB1] outline-none"
           />
         </div>
 
+        <!-- ปุ่มบันทึกหลัก -->
         <div class="flex gap-2 pt-1">
-          <button type="button" id="btn-cancel-edit" onclick="cancelEdit()" class="hidden px-4 py-3.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-base transition">
+          <button type="button" id="btn-cancel-edit" onclick="cancelEdit()" class="hidden px-4 py-3.5 rounded-2xl bg-[#EEF5FC] hover:bg-[#DCEBFA] text-[#334E68] font-bold text-sm transition">
             ยกเลิก
           </button>
-          <button type="button" id="btn-submit" onclick="saveTransaction()" class="w-full armor-btn bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-bold text-lg py-3.5 shadow-sm transition flex items-center justify-center gap-2">
+          <button type="button" id="btn-submit" onclick="saveTransaction()" class="w-full rounded-2xl bg-[#2B6CB0] hover:bg-[#1E4E79] active:scale-[0.99] text-white font-bold text-base py-3.5 shadow-sm transition flex items-center justify-center gap-2">
             <span>✔</span>
             <span id="submit-label">บันทึกเลย</span>
           </button>
@@ -268,10 +223,10 @@
       </section>
 
       <!-- สรุปรายการล่าสุดแบบย่อบนหน้าแรก -->
-      <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+      <section class="bg-white border border-[#DCE8F5] rounded-3xl p-4 soft-shadow space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-slate-900">บันทึกล่าสุด</h3>
-          <button type="button" onclick="switchPage('history')" class="text-xs font-bold text-blue-700 hover:underline">
+          <h3 class="text-sm font-bold text-[#102A43]">บันทึกล่าสุด</h3>
+          <button type="button" onclick="switchPage('history')" class="text-xs font-bold text-[#2B6CB0] hover:underline">
             ดูประวัติทั้งหมด →
           </button>
         </div>
@@ -280,24 +235,24 @@
     </main>
 
     <!-- ==================== หน้า 2: ประวัติการบันทึก ==================== -->
-    <section id="page-history" class="hidden space-y-3.5">
+    <section id="page-history" class="hidden space-y-4">
       <!-- การ์ดสรุปยอดตามช่วงเวลาที่กรอง -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="bg-white border border-[#DCE8F5] rounded-3xl p-4.5 p-5 soft-shadow space-y-3.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-2 h-5 bg-slate-900 rounded-sm inline-block"></span>
+          <h2 class="text-base font-bold text-[#102A43] flex items-center gap-2">
+            <span class="w-2 h-5 bg-[#2B6CB0] rounded-full inline-block"></span>
             <span>ประวัติการบันทึก</span>
           </h2>
-          <span id="history-count" class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">
+          <span id="history-count" class="text-xs font-bold bg-[#EBF4FC] text-[#1E4E79] px-3 py-1 rounded-full">
             0 รายการ
           </span>
         </div>
 
         <!-- ตัวกรองช่วงเวลา -->
-        <div class="grid grid-cols-3 bg-slate-100 p-1 rounded-xl text-xs font-bold">
-          <button type="button" onclick="setFilter('today')" id="filter-today" class="py-2 rounded-lg transition">วันนี้</button>
-          <button type="button" onclick="setFilter('month')" id="filter-month" class="py-2 rounded-lg transition">เดือนนี้</button>
-          <button type="button" onclick="setFilter('all')" id="filter-all" class="py-2 rounded-lg transition">ทั้งหมด</button>
+        <div class="grid grid-cols-3 bg-[#EEF5FC] p-1 rounded-2xl text-xs font-bold">
+          <button type="button" onclick="setFilter('today')" id="filter-today" class="py-2 rounded-xl transition">วันนี้</button>
+          <button type="button" onclick="setFilter('month')" id="filter-month" class="py-2 rounded-xl transition">เดือนนี้</button>
+          <button type="button" onclick="setFilter('all')" id="filter-all" class="py-2 rounded-xl transition">ทั้งหมด</button>
         </div>
 
         <!-- ช่องค้นหา -->
@@ -307,45 +262,45 @@
             id="search-input"
             oninput="renderHistoryList()"
             placeholder="ค้นหารายการ หรือหมวดหมู่..."
-            class="w-full bg-slate-50 border border-slate-300 focus:border-slate-900 rounded-xl pl-3.5 pr-9 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none"
+            class="w-full bg-[#F7FAFD] border border-[#D4E4F4] focus:border-[#2B6CB0] rounded-2xl pl-3.5 pr-9 py-2.5 text-sm text-[#102A43] placeholder-[#829AB1] outline-none"
           />
-          <button type="button" onclick="clearSearch()" id="btn-clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-900 px-1.5">
+          <button type="button" onclick="clearSearch()" id="btn-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#627D98] hover:text-[#102A43] px-1">
             ✕
           </button>
         </div>
 
         <!-- สรุปยอดเฉพาะช่วงเวลาที่เลือก -->
-        <div class="grid grid-cols-3 gap-2 pt-1">
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
-            <div class="text-[11px] font-bold text-emerald-800">รายรับ</div>
-            <div id="filter-income-total" class="font-num text-sm font-bold text-emerald-700 mt-0.5">฿0</div>
+        <div class="grid grid-cols-3 gap-2 pt-0.5">
+          <div class="bg-[#ECFDF5] border border-[#BBF7D0] rounded-2xl p-2.5">
+            <div class="text-[11px] font-semibold text-[#166534]">รายรับ</div>
+            <div id="filter-income-total" class="font-num text-sm font-bold text-[#15803D] mt-0.5">฿0</div>
           </div>
-          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5">
-            <div class="text-[11px] font-bold text-rose-800">รายจ่าย</div>
-            <div id="filter-expense-total" class="font-num text-sm font-bold text-red-600 mt-0.5">฿0</div>
+          <div class="bg-[#FFF5F3] border border-[#FED7D0] rounded-2xl p-2.5">
+            <div class="text-[11px] font-semibold text-[#9B2C2C]">รายจ่าย</div>
+            <div id="filter-expense-total" class="font-num text-sm font-bold text-[#C53030] mt-0.5">฿0</div>
           </div>
-          <div class="bg-slate-100 border border-slate-200 rounded-xl p-2.5">
-            <div class="text-[11px] font-bold text-slate-700">คงเหลือ</div>
-            <div id="filter-net-total" class="font-num text-sm font-bold text-slate-900 mt-0.5">฿0</div>
+          <div class="bg-[#EEF5FC] border border-[#C6DFF7] rounded-2xl p-2.5">
+            <div class="text-[11px] font-semibold text-[#1E4E79]">คงเหลือ</div>
+            <div id="filter-net-total" class="font-num text-sm font-bold text-[#102A43] mt-0.5">฿0</div>
           </div>
         </div>
       </div>
 
       <!-- รายการประวัติทั้งหมด -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="bg-white border border-[#DCE8F5] rounded-3xl p-4.5 p-5 soft-shadow space-y-3">
         <div id="transaction-list" class="space-y-2.5"></div>
 
         <!-- ปุ่มจัดการข้อมูล -->
-        <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <button type="button" onclick="loadSampleData()" class="text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-2 rounded-xl transition">
+        <div class="pt-3 border-t border-[#E2ECF7] flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="loadSampleData()" class="text-xs font-bold text-[#1E4E79] bg-[#EBF4FC] hover:bg-[#DCEBFA] px-3 py-2 rounded-xl transition">
             + โหลดข้อมูลตัวอย่าง
           </button>
 
           <div class="flex items-center gap-2">
-            <button type="button" onclick="exportCSV()" class="text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-xl transition">
+            <button type="button" onclick="exportCSV()" class="text-xs font-bold text-[#166534] bg-[#ECFDF5] hover:bg-[#D1FAE5] px-3 py-2 rounded-xl transition">
               ⬇ ดาวน์โหลด Excel
             </button>
-            <button type="button" onclick="clearAllData()" class="text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-2 rounded-xl transition">
+            <button type="button" onclick="clearAllData()" class="text-xs font-bold text-[#9B2C2C] bg-[#FFF5F3] hover:bg-[#FEE2E2] px-3 py-2 rounded-xl transition">
               🗑️ ล้างข้อมูล
             </button>
           </div>
@@ -356,13 +311,13 @@
   </div>
 
   <!-- แถบเมนูนำทาง 2 หน้าด้านล่าง -->
-  <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40">
-    <div class="max-w-md mx-auto grid grid-cols-2 gap-2 p-2">
-      <button type="button" onclick="switchPage('record')" id="nav-record" class="py-2.5 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-[#0B192C] text-white shadow-sm">
+  <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-[#DCE8F5] z-40">
+    <div class="max-w-md mx-auto grid grid-cols-2 gap-2.5 p-2.5">
+      <button type="button" onclick="switchPage('record')" id="nav-record" class="py-2.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition bg-[#1E4E79] text-white shadow-xs">
         <span>✍️</span>
         <span>1. จดบันทึก</span>
       </button>
-      <button type="button" onclick="switchPage('history')" id="nav-history" class="py-2.5 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+      <button type="button" onclick="switchPage('history')" id="nav-history" class="py-2.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition bg-[#EEF5FC] text-[#334E68] hover:bg-[#DCEBFA]">
         <span>📜</span>
         <span>2. ประวัติการบันทึก</span>
       </button>
@@ -370,14 +325,13 @@
   </nav>
 
   <!-- แจ้งเตือน -->
-  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-[#102A43] text-white text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
     บันทึกเรียบร้อย
   </div>
 
   <script>
-    const STORAGE_KEY = 'paotang_avengers_2pages_v1';
-    const HERO_KEY = 'paotang_avengers_hero_v1';
-    const HIDE_KEY = 'paotang_avengers_hide_v1';
+    const STORAGE_KEY = 'paotang_ocean_blue_2pages_v1';
+    const HIDE_KEY = 'paotang_ocean_blue_hide_v1';
 
     const CATEGORIES = [
       { id: 'food', name: 'อาหาร/เครื่องดื่ม', icon: '🍔' },
@@ -385,15 +339,8 @@
       { id: 'shop', name: 'ซื้อของใช้', icon: '🛍️' },
       { id: 'bill', name: 'บิล/ค่าเน็ต', icon: '📱' },
       { id: 'salary', name: 'เงินเดือน/รายรับ', icon: '💰' },
-      { id: 'other', name: 'อื่นๆ', icon: '⚡' }
+      { id: 'other', name: 'อื่นๆ', icon: '✨' }
     ];
-
-    const HERO_THEMES = {
-      ironman: { accent: '#38BDF8' },
-      captain: { accent: '#60A5FA' },
-      thor:    { accent: '#FACC15' },
-      panther: { accent: '#C084FC' }
-    };
 
     let transactions = [];
     let currentPage = 'record';
@@ -402,7 +349,6 @@
     let currentFilter = 'month';
     let editingId = null;
     let hideBalance = false;
-    let currentHero = 'ironman';
 
     function switchPage(page) {
       currentPage = page;
@@ -414,13 +360,13 @@
       if (page === 'record') {
         recordEl.classList.remove('hidden');
         historyEl.classList.add('hidden');
-        navRecord.className = 'py-2.5 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-[#0B192C] text-white shadow-sm';
-        navHistory.className = 'py-2.5 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        navRecord.className = 'py-2.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition bg-[#1E4E79] text-white shadow-xs';
+        navHistory.className = 'py-2.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition bg-[#EEF5FC] text-[#334E68] hover:bg-[#DCEBFA]';
       } else {
         recordEl.classList.add('hidden');
         historyEl.classList.remove('hidden');
-        navHistory.className = 'py-2.5 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-[#0B192C] text-white shadow-sm';
-        navRecord.className = 'py-2.5 px-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        navHistory.className = 'py-2.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition bg-[#1E4E79] text-white shadow-xs';
+        navRecord.className = 'py-2.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition bg-[#EEF5FC] text-[#334E68] hover:bg-[#DCEBFA]';
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -486,28 +432,6 @@
       });
     }
 
-    function setHero(heroKey) {
-      if (!HERO_THEMES[heroKey]) heroKey = 'ironman';
-      currentHero = heroKey;
-      localStorage.setItem(HERO_KEY, heroKey);
-
-      Object.keys(HERO_THEMES).forEach(k => {
-        const el = document.getElementById('hero-' + k);
-        if (k === heroKey) {
-          el.className = 'px-2.5 py-1 rounded-lg text-xs font-bold border border-white bg-white text-slate-900 transition flex items-center gap-1 shadow-sm';
-        } else {
-          el.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold border border-white/25 bg-white/10 text-white hover:bg-white/20 transition flex items-center gap-1';
-        }
-      });
-
-      const accent = HERO_THEMES[heroKey].accent;
-      document.getElementById('arc-outer-ring').setAttribute('stroke', accent);
-      document.getElementById('arc-mid-ring').setAttribute('stroke', accent);
-      document.getElementById('arc-tri').setAttribute('stroke', accent);
-      document.getElementById('arc-core').setAttribute('fill', accent);
-      renderSummary();
-    }
-
     function toggleHideBalance() {
       hideBalance = !hideBalance;
       localStorage.setItem(HIDE_KEY, hideBalance ? '1' : '0');
@@ -540,14 +464,14 @@
       const submitBtn = document.getElementById('btn-submit');
 
       if (type === 'expense') {
-        expBtn.className = 'py-2.5 rounded-lg text-base font-bold transition flex items-center justify-center gap-1.5 bg-red-600 text-white shadow-sm';
-        incBtn.className = 'py-2.5 rounded-lg text-base font-bold transition flex items-center justify-center gap-1.5 text-slate-700 hover:bg-white/60';
-        submitBtn.className = 'w-full armor-btn bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-bold text-lg py-3.5 shadow-sm transition flex items-center justify-center gap-2';
+        expBtn.className = 'py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5 bg-[#E05A47] text-white shadow-xs';
+        incBtn.className = 'py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5 text-[#486581] hover:bg-white/70';
+        submitBtn.className = 'w-full rounded-2xl bg-[#2B6CB0] hover:bg-[#1E4E79] active:scale-[0.99] text-white font-bold text-base py-3.5 shadow-sm transition flex items-center justify-center gap-2';
         if (selectedCategory === 'salary') selectedCategory = 'food';
       } else {
-        incBtn.className = 'py-2.5 rounded-lg text-base font-bold transition flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-sm';
-        expBtn.className = 'py-2.5 rounded-lg text-base font-bold transition flex items-center justify-center gap-1.5 text-slate-700 hover:bg-white/60';
-        submitBtn.className = 'w-full armor-btn bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-lg py-3.5 shadow-sm transition flex items-center justify-center gap-2';
+        incBtn.className = 'py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5 bg-[#1F9D74] text-white shadow-xs';
+        expBtn.className = 'py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-1.5 text-[#486581] hover:bg-white/70';
+        submitBtn.className = 'w-full rounded-2xl bg-[#1F9D74] hover:bg-[#177A5A] active:scale-[0.99] text-white font-bold text-base py-3.5 shadow-sm transition flex items-center justify-center gap-2';
         if (selectedCategory === 'food') selectedCategory = 'salary';
       }
       renderCategories();
@@ -557,14 +481,12 @@
       const grid = document.getElementById('category-grid');
       grid.innerHTML = CATEGORIES.map(cat => {
         const active = cat.id === selectedCategory;
-        const activeStyle = currentType === 'expense'
-          ? 'border-red-600 bg-red-50 text-red-900 font-bold ring-1 ring-red-600'
-          : 'border-emerald-600 bg-emerald-50 text-emerald-900 font-bold ring-1 ring-emerald-600';
-        const normalStyle = 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 font-medium';
+        const activeStyle = 'border-[#2B6CB0] bg-[#EBF4FC] text-[#102A43] font-bold ring-1 ring-[#2B6CB0]';
+        const normalStyle = 'border-[#DCE8F5] bg-[#F7FAFD] text-[#334E68] hover:bg-[#EEF5FC] font-medium';
 
         return `
           <button type="button" onclick="selectCategory('${cat.id}')"
-            class="border rounded-xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-center transition active:scale-95 ${active ? activeStyle : normalStyle}">
+            class="border rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 text-center transition active:scale-95 ${active ? activeStyle : normalStyle}">
             <span class="text-xl leading-none">${cat.icon}</span>
             <span class="text-xs leading-tight">${cat.name}</span>
           </button>
@@ -660,7 +582,7 @@
       document.getElementById('time-toggle-label').textContent = `${formatThaiDateLabel(tx.date)} ${tx.time} น.`;
 
       document.getElementById('form-title').innerHTML = `
-        <span class="w-2 h-5 bg-amber-500 rounded-sm inline-block"></span>
+        <span class="w-2 h-5 bg-[#D97706] rounded-full inline-block"></span>
         <span>แก้ไขรายการ</span>
       `;
       document.getElementById('submit-label').textContent = 'บันทึกการแก้ไข';
@@ -674,7 +596,7 @@
       document.getElementById('custom-time-box').classList.add('hidden');
       document.getElementById('time-toggle-label').textContent = 'เวลาตอนนี้';
       document.getElementById('form-title').innerHTML = `
-        <span class="w-2 h-5 bg-red-600 rounded-sm inline-block"></span>
+        <span class="w-2 h-5 bg-[#2B6CB0] rounded-full inline-block"></span>
         <span>จดรายการใหม่</span>
       `;
       document.getElementById('submit-label').textContent = 'บันทึกเลย';
@@ -694,9 +616,9 @@
       ['today', 'month', 'all'].forEach(f => {
         const btn = document.getElementById('filter-' + f);
         if (f === filter) {
-          btn.className = 'py-2 rounded-lg bg-slate-900 text-white shadow-sm transition';
+          btn.className = 'py-2 rounded-xl bg-[#1E4E79] text-white shadow-xs transition';
         } else {
-          btn.className = 'py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+          btn.className = 'py-2 rounded-xl text-[#486581] hover:text-[#102A43] transition';
         }
       });
       renderHistoryList();
@@ -744,22 +666,16 @@
       document.getElementById('income-display').textContent = formatMoney(income, false);
       document.getElementById('expense-display').textContent = formatMoney(expense, false);
 
-      const badge = document.getElementById('energy-badge');
-      const arcCore = document.getElementById('arc-core');
-      const themeAccent = HERO_THEMES[currentHero].accent;
-
+      const badge = document.getElementById('status-badge');
       if (balance < 0) {
         badge.textContent = 'รายจ่ายเกินรายรับ';
-        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-200 border border-rose-400/50';
-        arcCore.setAttribute('fill', '#F43F5E');
+        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/30 text-rose-100 border border-rose-300/40';
       } else if (income > 0 && expense / income > 0.75) {
         badge.textContent = 'ใช้จ่ายไปเยอะแล้ว';
-        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-200 border border-amber-400/50';
-        arcCore.setAttribute('fill', '#F59E0B');
+        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-100 border border-amber-300/40';
       } else {
         badge.textContent = 'การเงินคล่องตัว';
-        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-200 border border-sky-400/40';
-        arcCore.setAttribute('fill', themeAccent);
+        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-[#E0F2FE] border border-white/20';
       }
     }
 
@@ -768,7 +684,7 @@
       const latestTwo = getSortedTransactions().slice(0, 2);
 
       if (latestTwo.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-500 py-2 text-center">ยังไม่มีรายการบันทึก ลองจดรายการด้านบนได้เลย</div>`;
+        container.innerHTML = `<div class="text-xs text-[#627D98] py-2 text-center">ยังไม่มีรายการบันทึก ลองจดรายการด้านบนได้เลย</div>`;
         return;
       }
 
@@ -777,15 +693,15 @@
         const isInc = tx.type === 'income';
         const title = tx.note ? tx.note : cat.name;
         return `
-          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <div class="bg-[#F7FAFD] border border-[#E2ECF7] rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="text-lg">${cat.icon}</span>
               <div class="min-w-0">
-                <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(title)}</div>
-                <div class="text-[11px] text-slate-500">${formatThaiDateLabel(tx.date)} • ${tx.time} น.</div>
+                <div class="text-xs font-bold text-[#102A43] truncate">${escapeHtml(title)}</div>
+                <div class="text-[11px] text-[#627D98]">${formatThaiDateLabel(tx.date)} • ${tx.time} น.</div>
               </div>
             </div>
-            <span class="font-num text-sm font-bold shrink-0 ${isInc ? 'text-emerald-700' : 'text-red-600'}">
+            <span class="font-num text-sm font-bold shrink-0 ${isInc ? 'text-[#15803D]' : 'text-[#C53030]'}">
               ${hideBalance ? '฿•••' : `${isInc ? '+' : '-'}฿${Number(tx.amount).toLocaleString('th-TH')}`}
             </span>
           </div>
@@ -811,10 +727,10 @@
 
       if (items.length === 0) {
         listEl.innerHTML = `
-          <div class="text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+          <div class="text-center py-8 bg-[#F7FAFD] rounded-2xl border border-dashed border-[#C6DFF7]">
             <div class="text-3xl mb-1">📜</div>
-            <div class="text-sm font-bold text-slate-700">ไม่พบรายการที่ค้นหาหรือในช่วงเวลานี้</div>
-            <div class="text-xs text-slate-500 mt-0.5">กดปุ่ม "+ โหลดข้อมูลตัวอย่าง" ด้านล่างเพื่อทดสอบได้</div>
+            <div class="text-sm font-bold text-[#334E68]">ไม่พบรายการที่ค้นหาหรือในช่วงเวลานี้</div>
+            <div class="text-xs text-[#627D98] mt-0.5">กดปุ่ม "+ โหลดข้อมูลตัวอย่าง" ด้านล่างเพื่อทดสอบได้</div>
           </div>
         `;
         return;
@@ -827,27 +743,27 @@
         const subtitle = tx.note ? `${cat.name} • ` : '';
 
         return `
-          <div class="bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2.5 transition">
+          <div class="bg-[#F7FAFD] hover:bg-[#EEF5FC] border border-[#DCE8F5] rounded-2xl p-3 flex items-center justify-between gap-2.5 transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xl shrink-0">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-[#DCE8F5] flex items-center justify-center text-xl shrink-0">
                 ${cat.icon}
               </div>
               <div class="min-w-0">
-                <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(title)}</div>
-                <div class="text-xs font-medium text-slate-600 mt-0.5">
+                <div class="text-sm font-bold text-[#102A43] truncate">${escapeHtml(title)}</div>
+                <div class="text-xs font-medium text-[#627D98] mt-0.5">
                   ${escapeHtml(subtitle)}${formatThaiDateLabel(tx.date)} เวลา ${tx.time} น.
                 </div>
               </div>
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-              <div class="font-num text-base font-bold mr-1 ${isInc ? 'text-emerald-700' : 'text-red-600'}">
+              <div class="font-num text-base font-bold mr-1 ${isInc ? 'text-[#15803D]' : 'text-[#C53030]'}">
                 ${hideBalance ? '฿•••' : `${isInc ? '+' : '-'}฿${Number(tx.amount).toLocaleString('th-TH')}`}
               </div>
-              <button type="button" onclick="startEdit('${tx.id}')" title="แก้ไข" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-200 flex items-center justify-center text-xs">
+              <button type="button" onclick="startEdit('${tx.id}')" title="แก้ไข" class="w-8 h-8 rounded-xl bg-white border border-[#DCE8F5] hover:bg-[#EBF4FC] flex items-center justify-center text-xs">
                 ✏️
               </button>
-              <button type="button" onclick="deleteTransaction('${tx.id}')" title="ลบ" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-rose-100 flex items-center justify-center text-xs">
+              <button type="button" onclick="deleteTransaction('${tx.id}')" title="ลบ" class="w-8 h-8 rounded-xl bg-white border border-[#DCE8F5] hover:bg-[#FFF5F3] flex items-center justify-center text-xs">
                 🗑️
               </button>
             </div>
@@ -943,9 +859,6 @@
       } catch (e) {
         transactions = [];
       }
-
-      const savedHero = localStorage.getItem(HERO_KEY) || 'ironman';
-      setHero(savedHero);
 
       hideBalance = localStorage.getItem(HIDE_KEY) === '1';
       document.getElementById('eye-icon').textContent = hideBalance ? '🙈' : '👁️';
